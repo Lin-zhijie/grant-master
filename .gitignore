@@ -21,9 +21,27 @@ __pycache__/
 .ruff_cache/
 .cache/
 
-# Demo local rerun downloads that should not be committed by default.
-/demo/papers/
-
 # Temporary downloads and partial files
 *.part
 *.tmp
+
+runs
+
+# 默认排除运行数据，仅根目录的示例索引与五阶段资产随仓库发布。
+.grant-master/
+!/.grant-master/
+/.grant-master/*
+!/.grant-master/README.md
+!/.grant-master/demo.json
+!/.grant-master/projects/
+/.grant-master/projects/*
+!/.grant-master/projects/demo/
+/.grant-master/projects/demo/*
+!/.grant-master/projects/demo/README.md
+!/.grant-master/projects/demo/preparation/
+!/.grant-master/projects/demo/literature/
+!/.grant-master/projects/demo/scheme/
+!/.grant-master/projects/demo/outline/
+!/.grant-master/projects/demo/writing/
+
+AGENTS.md

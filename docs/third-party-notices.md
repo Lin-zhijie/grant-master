@@ -43,3 +43,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## 网页运行依赖
+
+五阶段前端包含 Marked 18.0.11、DOMPurify 3.4.15 和 Mozilla PDF.js 5.6.205。原始许可、上游来源和固定版本见 [浏览器依赖索引](../workbench/site/vendor/README.md)；随分发保留各许可文件和 PDF.js 资源许可。这里记录仓库实际固定版本，不表示上游最新版本。

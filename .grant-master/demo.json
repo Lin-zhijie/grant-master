@@ -1,0 +1,531 @@
+{
+  "name": "面向高性能分布式训练的网络资源智能调度方法研究",
+  "type": "青年项目",
+  "papers": [
+    {
+      "id": "paper-1",
+      "title": "Harmonic: Hardware-assisted RDMA Performance Isolation for Public Clouds",
+      "year": 2024,
+      "venue": "NSDI (CCF-A)",
+      "authors": "Jiaqi Lou / Xinhao Kong / Jinghan Huang / Wei Bai / Nam Sung Kim / Danyang Zhuo",
+      "filename": "2024_Harmonic_RDMA_Isolation.pdf",
+      "reportId": "reading-1",
+      "pdfUrl": "https://www.usenix.org/system/files/nsdi24-lou.pdf",
+      "sourceUrl": "https://www.usenix.org/conference/nsdi24/presentation/lou",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-2",
+      "title": "Understanding RDMA Microarchitecture Resources for Performance Isolation",
+      "year": 2023,
+      "venue": "NSDI (CCF-A)",
+      "authors": "Xinhao Kong / Jingrong Chen / Wei Bai / Yechen Xu / Mahmoud Elhaddad / Shachar Raindel / Jitendra Padhye / Alvin R. Lebeck / Danyang Zhuo",
+      "filename": "2023_Husky_RDMA_Microarchitecture.pdf",
+      "reportId": "reading-2",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-3",
+      "title": "PeRF: Preemption-enabled RDMA Framework",
+      "year": 2024,
+      "venue": "USENIX ATC (CCF-A)",
+      "authors": "Sugi Lee / Mingyu Choi / Ikjun Yeom / Younghoon Kim",
+      "filename": "2024_PeRF_Preemption_RDMA.pdf",
+      "reportId": "reading-3",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-4",
+      "title": "Palladium: A DPU-enabled Multi-Tenant Serverless Cloud over Zero-copy Multi-node RDMA Fabrics",
+      "year": 2025,
+      "venue": "SIGCOMM (CCF-A)",
+      "authors": "Shixiong Qi / Songyu Zhang / K. K. Ramakrishnan / Diman Z. Tootaghaj / Hardik Soni / Puneet Sharma",
+      "filename": "2505.11339.pdf",
+      "reportId": "reading-4",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-5",
+      "title": "OSMOSIS: Enabling Multi-Tenancy in Datacenter SmartNICs",
+      "year": 2023,
+      "venue": "USENIX ATC (CCF-A)",
+      "authors": "ETH Zurich",
+      "filename": "2023_OSMOSIS_SmartNIC_MultiTenant.pdf",
+      "reportId": "reading-5",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-6",
+      "title": "Closing the HPC-Cloud Convergence Gap: Multi-Tenant Slingshot RDMA for Kubernetes",
+      "year": 2025,
+      "venue": "IEEE Cluster 2025",
+      "authors": "Philipp A. Friese / Ahmed Eleliemy / Utz-Uwe Haus / Martin Schulz",
+      "filename": "2508.09663.pdf",
+      "reportId": "reading-6",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-7",
+      "title": "TicTac: Accelerating Distributed Deep Learning with Communication Scheduling",
+      "year": 2018,
+      "venue": "MLSys",
+      "authors": "Sayed Hadi Hashemi / Sangeetha Abdu Jyothi / Roy H. Campbell",
+      "filename": "2018_TicTac_Accelerating_Distributed_Deep_Learning_with_Communication_Scheduling_1b759e2b78e6.pdf",
+      "reportId": "reading-7",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-8",
+      "title": "P3: Priority-based Parameter Propagation for Distributed DNN Training",
+      "year": 2019,
+      "venue": "SysML",
+      "authors": "Anand Jayarajan / Jinliang Wei / Garth Gibson / Alexandra Fedorova / Gennady Pekhimenko",
+      "filename": "2019_Priority-based_Parameter_Propagation_for_Distributed_DNN_Training_cba7a84c34a0.pdf",
+      "reportId": "reading-8",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-9",
+      "title": "DLCP: Domain-specific Communication Optimization for Distributed DNN Training",
+      "year": 2020,
+      "venue": "arXiv",
+      "authors": "Hao Wang / Jingrong Chen / Xinchen Wan / Han Tian / Jiacheng Xia / Gaoxiong Zeng / Weiyan Wang / Kai Chen / Wei Bai / Junchen Jiang",
+      "filename": "2020_Domain-specific_Communication_Optimization_for_Distributed_DNN_Training_d6a21b768315.pdf",
+      "reportId": "reading-9",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-10",
+      "title": "MergeComp: A Compression Scheduler for Scalable Communication-Efficient Distributed Training",
+      "year": 2021,
+      "venue": "arXiv",
+      "authors": "Zhuang Wang / Xinyu Wu / T.S. Eugene Ng",
+      "filename": "2021_MergeComp_A_Compression_Scheduler_for_Scalable_Communication-Efficient_Distribut_52e8177931fb.pdf",
+      "reportId": "reading-10",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-11",
+      "title": "DynaComm: Accelerating Distributed CNN Training between Edges and Clouds through Dynamic Communication Scheduling",
+      "year": 2021,
+      "venue": "IEEE JSAC (CCF-A)",
+      "authors": "Shangming Cai / Dongsheng Wang / Haixia Wang / Yongqiang Lyu / Guangquan Xu / Xi Zheng / Athanasios V. Vasilakos",
+      "filename": "2021_DynaComm_Accelerating_Distributed_CNN_Training_between_Edges_and_Clouds_through__ef0a266b4997.pdf",
+      "reportId": "reading-11",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-12",
+      "title": "DHelix: Hiding Communication Cost in Distributed LLM Training via Micro-batch Co-execution",
+      "year": 2024,
+      "venue": "arXiv",
+      "authors": "Haiquan Wang / Chaoyi Ruan / Jia He / Jiaqi Ruan / Chengjie Tang / Xiaosong Ma / Cheng Li",
+      "filename": "2024_DHelix_Hiding_Communication_Cost_in_Distributed_LLM_Training_via_Micro-batch_Co-_a27be85edb8b.pdf",
+      "reportId": "reading-12",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-13",
+      "title": "CrossPipe: Towards Optimal Pipeline Schedules for Cross-Datacenter Training",
+      "year": 2025,
+      "venue": "USENIX ATC (CCF-A)",
+      "authors": "Tiancheng Chen / Ales Kubicek / Langwen Huang / Torsten Hoefler",
+      "filename": "2025_CrossPipe_Towards_Optimal_Pipeline_Schedules_for_Cross-Datacenter_Training_6f22ba8447dc.pdf",
+      "reportId": "reading-13",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-14",
+      "title": "Arnold: Efficient Pre-Training of LLMs via Topology-Aware Communication Alignment",
+      "year": 2025,
+      "venue": "NeurIPS (CCF-A)",
+      "authors": "Guoliang He / Youhe Jiang / Wencong Xiao / Kaihua Jiang / Binhang Yuan / Eiko Yoneki",
+      "filename": "2509.15940.pdf",
+      "reportId": "reading-14",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-15",
+      "title": "Isolated Scheduling for Distributed Training Tasks in GPU Clusters (vClos)",
+      "year": 2023,
+      "venue": "arXiv",
+      "authors": "Xinchi Han / Weihao Jiang / Peirui Cao / Shizhen Zhao",
+      "filename": "2308.05692.pdf",
+      "reportId": "reading-15",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-16",
+      "title": "BandPilot: Towards Performance- and Contention-Aware GPU Dispatching in AI Clusters",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Kunming Zhang / Hanlong Liao / Junyu Xue / Deke Guo / Guoming Tang",
+      "filename": "2025_BandPilot_2506.15595.pdf",
+      "reportId": "reading-16",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-17",
+      "title": "When Scaling Fails: Network and Fabric Effects on Distributed GPU Training Performance",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": "Dinesh Gopalan / Ratul Ali",
+      "filename": "2603.04424.pdf",
+      "reportId": "reading-17",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-18",
+      "title": "VCCL: An Efficient, Reliable and Observable Collective Communication Library",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Mingjun Zhang / Xiaohe Hu / Menghao Zhang / Mingwei Xu / Chunming Hu",
+      "filename": "2025_VCCL_2510.00991.pdf",
+      "reportId": "reading-18",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-19",
+      "title": "OptiNIC: A Resilient and Tail-Optimal RDMA NIC for Distributed ML Workloads",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Ertza Warraich / Ali Imran / Annus Zulfiqar / Shay Vargaftik / Sonia Fahmy / Muhammad Shahbaz",
+      "filename": "2025_OptiNIC_RDMA_ML.pdf",
+      "reportId": "reading-19",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-20",
+      "title": "Reimagining RDMA Through the Lens of ML (Celeris)",
+      "year": 2025,
+      "venue": "IEEE Computer Architecture Letters",
+      "authors": "Ertza Warraich / Ali Imran / Annus Zulfiqar / Shay Vargaftik / Sonia Fahmy / Muhammad Shahbaz",
+      "filename": "2510.16606.pdf",
+      "reportId": "reading-20",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-21",
+      "title": "An Extensible Software Transport Layer for GPU Networking",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Yang Zhou / Zhongjie Chen / Ziming Mao / et al.",
+      "filename": "2504.17307.pdf",
+      "reportId": "reading-21",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-22",
+      "title": "Network Contention-Aware Cluster Scheduling with Reinforcement Learning",
+      "year": 2023,
+      "venue": "arXiv",
+      "authors": "Junyeol Ryu / Jeongyoon Eo",
+      "filename": "2310.20209.pdf",
+      "reportId": "reading-22",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-23",
+      "title": "Characterizing Compute-Communication Overlap in GPU-Accelerated Distributed Deep Learning",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Seonho Lee / Jihwan Oh / Junkyum Kim / Seokjin Go / Jongse Park / Divya Mahajan",
+      "filename": "2025_ComputeCommOverlap_2507.03114.pdf",
+      "reportId": "reading-23",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-24",
+      "title": "Impact of RoCE Congestion Control Policies on Distributed Training of DNNs",
+      "year": 2022,
+      "venue": "arXiv",
+      "authors": "Tarannum Khan / Saeed Rashidi / Srinivas Sridharan / Pallavi Shurpali / Aditya Akella / Tushar Krishna",
+      "filename": "2207.10898.pdf",
+      "reportId": "reading-24",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    },
+    {
+      "id": "paper-25",
+      "title": "Ethereal: Divide and Conquer Network Load Balancing in Large-Scale Distributed Training",
+      "year": 2024,
+      "venue": "arXiv",
+      "authors": "Vamsi Addanki / Prateesh Goyal / Ilias Marinos / Stefan Schmid",
+      "filename": "2407.00550.pdf",
+      "reportId": "reading-25",
+      "pdfUrl": "",
+      "sourceUrl": "",
+      "status": "已精读"
+    }
+  ],
+  "wordTarget": 10000,
+  "allocations": [
+    {
+      "title": "立项依据",
+      "words": 3000
+    },
+    {
+      "title": "研究内容",
+      "words": 4500
+    },
+    {
+      "title": "研究基础",
+      "words": 1500
+    },
+    {
+      "title": "其他说明",
+      "words": 1000
+    }
+  ],
+  "docs": [
+    {
+      "id": "preparation",
+      "title": "课题理解报告",
+      "stage": 0,
+      "path": "preparation/preparation.md"
+    },
+    {
+      "id": "research-plan",
+      "title": "本轮调研计划",
+      "stage": 1,
+      "path": "literature/research-plan.md"
+    },
+    {
+      "id": "perspective",
+      "title": "最新研究视角",
+      "stage": 1,
+      "path": "literature/perspective.md"
+    },
+    {
+      "id": "scheme",
+      "title": "完整研究方案",
+      "stage": 2,
+      "path": "scheme/scheme.md"
+    },
+    {
+      "id": "decisions",
+      "title": "方案决策记录",
+      "stage": 2,
+      "path": "scheme/decisions.md"
+    },
+    {
+      "id": "outline",
+      "title": "完整大纲",
+      "stage": 3,
+      "path": "outline/outline.md"
+    },
+    {
+      "id": "manuscript",
+      "title": "申请书正文",
+      "stage": 4,
+      "path": "writing/manuscript.md"
+    },
+    {
+      "id": "assembly",
+      "title": "组装检查",
+      "stage": 4,
+      "path": "writing/assembly.md"
+    },
+    {
+      "id": "review",
+      "title": "全局审阅报告",
+      "stage": 4,
+      "path": "writing/review.md"
+    },
+    {
+      "id": "reading-1",
+      "title": "Harmonic: Hardware-assisted RDMA Performance Isolation for Public Clouds · 精读",
+      "stage": 1,
+      "path": "literature/reading-1.md"
+    },
+    {
+      "id": "reading-2",
+      "title": "Understanding RDMA Microarchitecture Resources for Performance Isolation · 精读",
+      "stage": 1,
+      "path": "literature/reading-2.md"
+    },
+    {
+      "id": "reading-3",
+      "title": "PeRF: Preemption-enabled RDMA Framework · 精读",
+      "stage": 1,
+      "path": "literature/reading-3.md"
+    },
+    {
+      "id": "reading-4",
+      "title": "Palladium: A DPU-enabled Multi-Tenant Serverless Cloud over Zero-copy Multi-node RDMA Fabrics · 精读",
+      "stage": 1,
+      "path": "literature/reading-4.md"
+    },
+    {
+      "id": "reading-5",
+      "title": "OSMOSIS: Enabling Multi-Tenancy in Datacenter SmartNICs · 精读",
+      "stage": 1,
+      "path": "literature/reading-5.md"
+    },
+    {
+      "id": "reading-6",
+      "title": "Closing the HPC-Cloud Convergence Gap: Multi-Tenant Slingshot RDMA for Kubernetes · 精读",
+      "stage": 1,
+      "path": "literature/reading-6.md"
+    },
+    {
+      "id": "reading-7",
+      "title": "TicTac: Accelerating Distributed Deep Learning with Communication Scheduling · 精读",
+      "stage": 1,
+      "path": "literature/reading-7.md"
+    },
+    {
+      "id": "reading-8",
+      "title": "P3: Priority-based Parameter Propagation for Distributed DNN Training · 精读",
+      "stage": 1,
+      "path": "literature/reading-8.md"
+    },
+    {
+      "id": "reading-9",
+      "title": "DLCP: Domain-specific Communication Optimization for Distributed DNN Training · 精读",
+      "stage": 1,
+      "path": "literature/reading-9.md"
+    },
+    {
+      "id": "reading-10",
+      "title": "MergeComp: A Compression Scheduler for Scalable Communication-Efficient Distributed Training · 精读",
+      "stage": 1,
+      "path": "literature/reading-10.md"
+    },
+    {
+      "id": "reading-11",
+      "title": "DynaComm: Accelerating Distributed CNN Training between Edges and Clouds through Dynamic Communication Scheduling · 精读",
+      "stage": 1,
+      "path": "literature/reading-11.md"
+    },
+    {
+      "id": "reading-12",
+      "title": "DHelix: Hiding Communication Cost in Distributed LLM Training via Micro-batch Co-execution · 精读",
+      "stage": 1,
+      "path": "literature/reading-12.md"
+    },
+    {
+      "id": "reading-13",
+      "title": "CrossPipe: Towards Optimal Pipeline Schedules for Cross-Datacenter Training · 精读",
+      "stage": 1,
+      "path": "literature/reading-13.md"
+    },
+    {
+      "id": "reading-14",
+      "title": "Arnold: Efficient Pre-Training of LLMs via Topology-Aware Communication Alignment · 精读",
+      "stage": 1,
+      "path": "literature/reading-14.md"
+    },
+    {
+      "id": "reading-15",
+      "title": "Isolated Scheduling for Distributed Training Tasks in GPU Clusters (vClos) · 精读",
+      "stage": 1,
+      "path": "literature/reading-15.md"
+    },
+    {
+      "id": "reading-16",
+      "title": "BandPilot: Towards Performance- and Contention-Aware GPU Dispatching in AI Clusters · 精读",
+      "stage": 1,
+      "path": "literature/reading-16.md"
+    },
+    {
+      "id": "reading-17",
+      "title": "When Scaling Fails: Network and Fabric Effects on Distributed GPU Training Performance · 精读",
+      "stage": 1,
+      "path": "literature/reading-17.md"
+    },
+    {
+      "id": "reading-18",
+      "title": "VCCL: An Efficient, Reliable and Observable Collective Communication Library · 精读",
+      "stage": 1,
+      "path": "literature/reading-18.md"
+    },
+    {
+      "id": "reading-19",
+      "title": "OptiNIC: A Resilient and Tail-Optimal RDMA NIC for Distributed ML Workloads · 精读",
+      "stage": 1,
+      "path": "literature/reading-19.md"
+    },
+    {
+      "id": "reading-20",
+      "title": "Reimagining RDMA Through the Lens of ML (Celeris) · 精读",
+      "stage": 1,
+      "path": "literature/reading-20.md"
+    },
+    {
+      "id": "reading-21",
+      "title": "An Extensible Software Transport Layer for GPU Networking · 精读",
+      "stage": 1,
+      "path": "literature/reading-21.md"
+    },
+    {
+      "id": "reading-22",
+      "title": "Network Contention-Aware Cluster Scheduling with Reinforcement Learning · 精读",
+      "stage": 1,
+      "path": "literature/reading-22.md"
+    },
+    {
+      "id": "reading-23",
+      "title": "Characterizing Compute-Communication Overlap in GPU-Accelerated Distributed Deep Learning · 精读",
+      "stage": 1,
+      "path": "literature/reading-23.md"
+    },
+    {
+      "id": "reading-24",
+      "title": "Impact of RoCE Congestion Control Policies on Distributed Training of DNNs · 精读",
+      "stage": 1,
+      "path": "literature/reading-24.md"
+    },
+    {
+      "id": "reading-25",
+      "title": "Ethereal: Divide and Conquer Network Load Balancing in Large-Scale Distributed Training · 精读",
+      "stage": 1,
+      "path": "literature/reading-25.md"
+    }
+  ]
+}

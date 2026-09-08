@@ -40,7 +40,21 @@ function copyPlugin() {
       const rel = path.relative(repoRoot, source);
       if (!rel) return true;
       const parts = rel.split(path.sep);
-      return !['.git', 'node_modules', 'papers', 'workflow', 'demo', 'tests'].includes(parts[0]);
+      // 根示例白名单与 Git 发布范围一致；运行状态、token 和用户课题不复制。
+      if (parts[0] === '.grant-master') {
+        if (parts.length === 1) return true;
+        if (parts.length === 2 && ['README.md', 'demo.json'].includes(parts[1])) return true;
+        if (parts[1] !== 'projects') return false;
+        if (parts.length === 2) return true;
+        if (parts[2] !== 'demo') return false;
+        if (parts.length === 3) return true;
+        if (parts.length === 4 && parts[3] === 'README.md') return true;
+        return ['preparation', 'literature', 'scheme', 'outline', 'writing'].includes(parts[3])
+          && !parts.slice(1).some(part => part.startsWith('.') || ['__pycache__', 'node_modules'].includes(part));
+      }
+      // 安装只携带可发布资产，任何层级的运行资料和缓存都不进入插件。
+      return !parts.some(part => ['.grant-master', '__pycache__', 'node_modules', 'runs'].includes(part))
+        && !['.git', 'papers', 'workflow', 'demo', 'tests', 'AGENTS.md'].includes(parts[0]);
     },
   });
 }

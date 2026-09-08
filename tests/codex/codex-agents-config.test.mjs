@@ -24,6 +24,10 @@ test('Codex plugin manifest includes desktop install metadata', () => {
   assert.deepEqual(manifest.interface.screenshots, []);
   assert.ok(fs.existsSync(path.join(repoRoot, 'assets/grant-master.svg')));
   assert.ok(fs.existsSync(path.join(repoRoot, 'assets/app-icon.png')));
+  // 发布元数据中的仓库链接必须对应真实资产，不能只验证 URL 文本。
+  for (const url of [manifest.interface.privacyPolicyURL, manifest.interface.termsOfServiceURL]) {
+    assert.ok(fs.existsSync(path.join(repoRoot, url.split('/blob/main/')[1])), url);
+  }
 });
 
 test('Codex installer performs complete one-step desktop setup', () => {

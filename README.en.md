@@ -10,6 +10,10 @@ English | [中文](README.md)
 
 ## Why
 
+The [research workbench](workbench/README.md) provides a five-stage UI backed by real project files. GPT works in its existing conversation, publishes reports, and blocks on structured questions answered in the browser. The webpage does not start a model.
+
+In Codex, invoke `/grant-master:auto`: it explains that the conversation drives the workflow, starts or verifies the workbench, and opens the built-in browser. The webpage shows a Codex dependency notice once per tab session. You can also run `python workbench/server.py --workspace /absolute/workspace --port 8767` (Python 3.10+, Pandoc for Word export) and invoke `/grant-master:workbench`. The Demo index and five-stage files in `.grant-master/` ship with the repository and plugin. Runtime state, credentials, caches and other user projects remain excluded. Existing worktree directories can be registered as independent projects. The file-based `workflow/` commands below remain available for existing projects.
+
 A grant proposal is not something a single prompt can solve reliably.
 
 It needs topic framing, literature planning, academic search, paper digestion, evidence synthesis, scheme convergence, outline planning, section writing, global review, and Word output. Asking a model to "write a proposal" often produces a fluent draft with weak evidence, drifting structure, and citations that are hard to audit.
@@ -30,17 +34,16 @@ Not for:
 
 ## See It
 
-The repository includes a complete demo run from topic to Word draft. Source PDFs are not distributed; the demo shows workflow artifacts and the final generated draft.
+The webpage reads the actual example files in [.grant-master/projects/demo](.grant-master/projects/demo/README.md). [demo.json](.grant-master/demo.json) stores relative paths and display metadata, without duplicating report bodies.
 
-- [Topic card](demo/workflow/01_topic/01_topic_card.md): initial topic understanding and research entry point;
-- [Current view](demo/workflow/05_synthesis/current_view.md): synthesized domain understanding;
-- [Scheme blueprint](demo/workflow/06_helm/scheme_blueprint.yaml): converged proposal direction;
-- [Writing units](demo/workflow/07_outline/writing_units.yaml): executable writing units;
-- [Proposal draft](demo/workflow/09_assemble/proposal_draft.md): assembled Markdown draft;
-- [Review report](demo/workflow/10_review/review_report.md): global review output;
-- [Final DOCX](demo/workflow/11_output/proposal.docx): generated Word draft.
+- [Topic report](.grant-master/projects/demo/preparation/preparation.md)
+- [Literature perspective](.grant-master/projects/demo/literature/perspective.md)
+- [Scheme](.grant-master/projects/demo/scheme/scheme.md)
+- [Outline](.grant-master/projects/demo/outline/outline.md)
+- [Manuscript](.grant-master/projects/demo/writing/manuscript.md)
+- [Review](.grant-master/projects/demo/writing/review.md)
 
-If you want a Kami-style preview gallery, add three screenshots: a `current_view.md` excerpt, an `outline_blueprint.yaml` / `writing_units.yaml` excerpt, and the first screen of the final `proposal.docx`.
+A fresh checkout registers these files in place; a separate workspace receives a copy on first startup. Existing workspaces retain their state and edits. The example demonstrates the interface and workflow, without certifying research quality.
 
 ## Usage
 
@@ -108,7 +111,7 @@ Browser-based academic search, such as Google Scholar or CNKI, requires Node.js 
 bash scripts/academic-search/check-deps.sh
 ```
 
-### Start
+### File-mode start
 
 Create a `topic.md` file in your proposal workspace:
 
@@ -134,18 +137,18 @@ references/Template.docx # official template or target Word style
 Start collaborative mode:
 
 ```text
-/grant-master:auto
+/grant-master:auto 使用纯文件流程
 ```
 
 Start automatic mode:
 
 ```text
-/grant-master:auto --auto
+/grant-master:auto --auto 使用纯文件流程
 ```
 
 Use collaborative mode for the first run. It pauses at key points so you can confirm whether to continue research, converge the scheme, start writing, or export DOCX.
 
-## Workflow
+## File-mode workflow
 
 ```text
 01_topic
@@ -198,7 +201,7 @@ Manual stage commands:
 
 ## Output
 
-Grant-Master writes outputs to `workflow/` in the workspace where you run it:
+File mode writes outputs to `workflow/` in the workspace where you run it. The web workbench uses five-stage project directories and backend-managed state, as described in the [workbench guide](workbench/README.md):
 
 ```text
 workflow/
@@ -226,6 +229,12 @@ Browser-based search uses a local CDP proxy to control Chrome and may inherit br
 
 See [docs/compliance.md](docs/compliance.md) and [references/academic-search/search-protocol.md](references/academic-search/search-protocol.md).
 
+## Asset status
+
+Both plugin manifests declare version `0.1.1`. The current UI is in `workbench/site`, with its server, CLI and integration checks in [workbench](workbench/README.md). Skills, worker contracts, scripts, references, tests, icons, installation docs and plugin manifests remain maintained source assets. See the [root asset index](README.md#development) for each directory. Historical designs in `runs/` and local `AGENTS.md` are excluded from Git and plugin installation. Only the Demo index and assets inside `.grant-master/` are published; its runtime state, credentials and other projects are excluded.
+
+The conversation drives research; saving in the browser does not start or wake a stopped model. Data handling is described in [SECURITY.md](SECURITY.md); pinned frontend dependencies and licenses are indexed in [third-party notices](docs/third-party-notices.md).
+
 ## Development
 
 Lightweight checks:
@@ -236,7 +245,9 @@ bash -n scripts/academic-search/check-deps.sh
 bash -n scripts/academic-search/self-test.sh
 node --check scripts/academic-search/cdp-proxy.mjs
 node --check scripts/academic-search/oa-pdf-download.mjs
-node --test tests/**/*.test.mjs
+node --test tests/academic-search/*.test.mjs tests/codex/*.test.mjs
+python3 -m unittest discover -s workbench -v
+node workbench/test_release.cjs
 ```
 
 The academic search module adapts ideas from [ustc-ai4science/academic-search](https://github.com/ustc-ai4science/academic-search). See [docs/third-party-notices.md](docs/third-party-notices.md).

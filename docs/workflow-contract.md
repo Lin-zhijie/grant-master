@@ -1,6 +1,8 @@
 # Workflow Contract —— auto 与各 Skill 之间的契约
 
-本文档定义 grant-master 工作流中 **auto 编排器** 与 **各阶段 Skill** 之间的强制契约。所有 Skill 和 auto 必须遵守本文档的规则，不得以任何理由违反。
+本文档仅定义纯文件模式（`topic.md` + `workflow/`）中 **auto 编排器** 与 **各阶段 Skill** 之间的契约。
+
+Codex 默认的五阶段网页模式使用 [工作台 Skill](../skills/workbench/SKILL.md) 与 [工作台接口](../workbench/README.md)，以工作台后端为唯一状态入口，不初始化或维护本文的 YAML 状态。两种模式都要求真实证据、完整产物和审阅后交付；不能混用状态文件。
 
 ---
 
