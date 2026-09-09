@@ -1,8 +1,4 @@
-# 参考资料
+# 参考资产
 
-本目录是当前正式源码资产。功能变更以仓库文件为准，历史工作记录位于本地 runs。
-
-| 资产 | 用途 |
-|---|---|
-| [writing-style.md](writing-style.md) | 申请书写作风格准则 |
-| [academic-search/](academic-search/) | 搜索协议、API、站点模式、学科规则、评级与原始声明 |
+- [academic-search/](academic-search/)：固定检索入口、协议、学科/站点经验、来源与 MIT 许可；auto 在文献阶段调用。
+- [stages/](stages/)：五阶段共用研究经验；写作细则、Unit 衔接、段落反例和 Markdown 交付规范集中在 stages/writing.md。

@@ -10,7 +10,6 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse, unquote
-from urllib.request import urlopen, Request
 
 from store import Store, Conflict, ALLOWED, TEXT, atomic, bounded, local_path
 
@@ -74,9 +73,20 @@ def make_server(workspace, data, port=8767, seed=True):
 
         def do_GET(self):
             try:
-                self.auth()
+                _, agent = self.auth()
                 url = urlparse(self.path)
                 q = {k: v[0] for k, v in parse_qs(url.query).items()}
+                if url.path in {'/api/changes', '/api/method'}:
+                    return self.send(200, store.read_updates(q['project'], url.path.rsplit('/',1)[1], int(q['after']) if 'after' in q else None, agent))
+                if url.path == '/api/guidance':
+                    from store import STAGES
+                    stage = int(q['stage'])
+                    if stage not in range(5):
+                        raise ValueError('阶段必须为 0–4。')
+                    with store.lock:
+                        project = store.project(q['project'])
+                        path = store.guidance_path(STAGES[stage])
+                        return self.send(200, dict(body=path.read_text('utf-8'), path=str(path)))
                 if url.path == '/api/state':
                     return self.send(200, store.snapshot())
                 if url.path == '/api/context':
@@ -94,16 +104,6 @@ def make_server(workspace, data, port=8767, seed=True):
                         path = store.path_for(p, d)
                         content = path.read_bytes()
                     return self.send(200, content, mimetypes.guess_type(path.name)[0] or 'application/octet-stream')
-                if url.path == '/api/demo-pdf':
-                    cache = store.data/'cache/harmonic.pdf'
-                    if not cache.exists():
-                        request = Request('https://www.usenix.org/system/files/nsdi24-lou.pdf', headers={'User-Agent':'Grant-Master/1.0'})
-                        with urlopen(request, timeout=25) as response:
-                            content = response.read(50*1024*1024+1)
-                        if not content.startswith(b'%PDF') or len(content)>50*1024*1024:
-                            raise ValueError('示例来源没有返回有效 PDF。')
-                        atomic(cache, content)
-                    return self.send(200, cache.read_bytes(), 'application/pdf')
                 if url.path == '/api/workspace':
                     relative = q.get('dir', '')
                     folder = bounded(store.workspace, relative)
@@ -165,10 +165,21 @@ def make_server(workspace, data, port=8767, seed=True):
                 kind = a['action']
                 if not isinstance(a.get('value', {}), dict):
                     raise ValueError('value 必须是对象。')
-                if human and kind not in {'folders', 'openFolder', 'relocate', 'create', 'archive', 'delete', 'brief', 'publish', 'reference', 'paper', 'removeReference', 'removePaper', 'allocate', 'checkReview', 'answer', 'pause', 'cancel'}:
+                if human and kind not in {'plan-units', 'files', 'folders', 'openFolder', 'relocate', 'create', 'archive', 'delete', 'brief', 'publish', 'reference', 'paper', 'removeReference', 'removePaper', 'allocate', 'checkReview', 'answer', 'pause', 'cancel'}:
                     raise PermissionError('执行与验证由 GPT 调用。')
                 value = a.get('value', {})
-                if kind == 'folders':
+                if kind == 'files':
+                    # 全盘浏览仅经授权动作提供，不开放任意路径的 GET 下载。
+                    folder = local_path(value.get('path') or Path.home().anchor)
+                    entries = []
+                    for item in folder.iterdir():
+                        try:
+                            if item.is_dir() or item.suffix.lower() in ALLOWED:
+                                entries.append(dict(name=item.name, path=str(item.resolve()), directory=item.is_dir(), size=item.stat().st_size))
+                        except OSError:
+                            continue
+                    result = dict(root=folder.anchor, dir=str(folder), parent=str(folder.parent), entries=sorted(entries, key=lambda e: (not e['directory'], e['name'].casefold())))
+                elif kind == 'folders':
                     folder = local_path(value.get('path') or str(store.workspace))
                     entries = []
                     for item in folder.iterdir():
@@ -185,7 +196,10 @@ def make_server(workspace, data, port=8767, seed=True):
                     result = dict(root=str(path))
                 else:
                     result = store.action(a.get('project'), kind, value, human=human)
-                self.send(200, dict(result=result, revision=store.state['revision']))
+                saved = next((p for p in store.state['projects'] if p['id'] == (result.get('id') if kind == 'create' and isinstance(result, dict) else a.get('project'))), None)
+                import change_log
+                notice = dict(saved['lastUserChange'], project=saved['id'], name=saved['name']) if human and kind in change_log.TITLES and saved and saved.get('lastUserChange') else None
+                self.send(200, dict(result=result, revision=store.state['revision'], savedChange=notice))
             except (BrokenPipeError, ConnectionResetError):
                 pass
             except Exception as error:
@@ -214,12 +228,12 @@ def make_server(workspace, data, port=8767, seed=True):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace', default=os.getcwd())
-    parser.add_argument('--data', help='本机数据目录，默认工作区/.grant-master')
+    parser.add_argument('--data', help='书架数据目录，默认 ~/.grant-master/workbench')
     parser.add_argument('--port', type=int, default=8767)
     parser.add_argument('--no-demo', action='store_true')
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
-    data = Path(args.data).resolve() if args.data else workspace / '.grant-master'
+    data = Path(args.data).resolve() if args.data else Path.home() / '.grant-master/workbench'
     data.mkdir(parents=True, exist_ok=True)
     # 操作系统锁随进程退出释放；不会因残留 PID 文件拒绝重启。
     lease = (data / 'server.lock').open('a+b')
@@ -236,12 +250,18 @@ def main():
             fcntl.flock(lease.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         raise SystemExit('此数据目录已有服务在运行。')
+    # 首次启用固定书架时接收本工作目录的注册记录，文件位置和用户编辑保持原样。
+    legacy = workspace / '.grant-master/state.json'
+    if not args.data and not (data / 'state.json').exists() and legacy.is_file():
+        atomic(data / 'state.json', legacy.read_bytes())
     server = make_server(workspace, data, args.port, not args.no_demo)
     connection = dict(url=f'http://127.0.0.1:{server.server_port}', token=server.token, data=str(data), workspace=str(workspace))
     connection_path = workspace / '.grant-master/connection.json'
     atomic(connection_path, json.dumps(connection).encode())
+    atomic(data / 'connection.json', json.dumps(connection).encode())
     if os.name != 'nt':
         connection_path.chmod(0o600)
+        (data / 'connection.json').chmod(0o600)
     print(connection['url'], flush=True)
     print('GPT connection: '+str(connection_path), flush=True)
     try:

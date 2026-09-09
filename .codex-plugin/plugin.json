@@ -1,7 +1,7 @@
 {
   "name": "grant-master",
   "version": "0.1.1",
-  "description": "中文项目申请书全流程自动撰写插件，覆盖课题理解、文献调研、方案收敛、大纲规划、正文写作、组装审阅与 docx 输出。",
+  "description": "五阶段中文申请书工作台：课题准备、文献调研、方案制定、大纲规划、正文写作。",
   "author": {
     "name": "lin",
     "url": "https://github.com/Lin-zhijie"
@@ -16,11 +16,12 @@
     "nsfc",
     "chinese"
   ],
+  "hooks": "./hooks/hooks.json",
   "skills": "./skills/",
   "interface": {
     "displayName": "Grant Master",
     "shortDescription": "中文项目申请书全流程写作工具链。",
-    "longDescription": "从课题理解、文献调研规划、学术搜索、论文精读、综合分析、方案收敛、大纲与体量规划，到逐单元正文写作、草稿组装、全局审阅和 docx 输出的完整工作流。",
+    "longDescription": "五阶段中文申请书工作台：课题准备、文献调研、方案制定、大纲规划、正文写作。",
     "developerName": "lin",
     "category": "Productivity",
     "capabilities": [
@@ -32,9 +33,9 @@
     "privacyPolicyURL": "https://github.com/Lin-zhijie/grant-master/blob/main/SECURITY.md",
     "termsOfServiceURL": "https://github.com/Lin-zhijie/grant-master/blob/main/LICENSE",
     "defaultPrompt": [
-      "使用 grant-master:auto 推进申请书工作流",
-      "使用 grant-master:08-section-write 写作正文单元",
-      "使用 grant-master:10-review 审阅申请书草稿"
+      "使用 Grant Master 开始申请书研究",
+      "Grant Master 如何使用？",
+      "继续我的 Grant Master 项目"
     ],
     "composerIcon": "./assets/grant-master.svg",
     "logo": "./assets/app-icon.png",

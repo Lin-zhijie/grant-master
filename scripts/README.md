@@ -1,10 +1,7 @@
-# 安装与学术工具
+# 安装与检索工具
 
-本目录是当前正式源码资产。功能变更以仓库文件为准，历史工作记录位于本地 runs。
+- install-codex.sh：Linux/macOS/WSL 安装与更新入口，支持 --check。
+- install-codex.ps1：Windows 安装与更新入口，支持 --check，传递真实退出码。
+- codex/：共用安装实现；复制可发布资产、登记个人插件、配置 hook 索引路径并清理本插件的托管 agent 注册。详见目录 README。
 
-| 资产 | 用途 |
-|---|---|
-| [install-codex.sh](install-codex.sh) | Linux/macOS/WSL 安装入口 |
-| [install-codex.ps1](install-codex.ps1) | Windows 安装入口 |
-| [codex/](codex/) | 安装器与三个 Worker 的注册和检查 |
-| [academic-search/](academic-search/) | CDP 代理、依赖检查、浏览器自检和合法 OA 下载 |
+- academic-search/：多源检索的 OA 下载、可选 CDP 代理与自检工具，来源见 references/academic-search/NOTICE.md。

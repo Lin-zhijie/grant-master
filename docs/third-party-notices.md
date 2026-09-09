@@ -13,8 +13,7 @@ Grant-Master 的学术搜索相关模块参考并改造自 Academic-Search：
 - 本仓库中的相关路径：
   - `references/academic-search/`
   - `scripts/academic-search/`
-  - `skills/03-academic-search/`
-  - `agents/searcher.md`
+  - `skills/auto/SKILL.md`（文献阶段调用入口）
 
 Grant-Master 在 Academic-Search 的学术搜索流程基础上，将文献检索规划、多源检索、开放获取 PDF 处理、元数据规范化、论文精读、证据综合和中文项目申请书写作流程进行了集成。
 
@@ -47,3 +46,5 @@ SOFTWARE.
 ## 网页运行依赖
 
 五阶段前端包含 Marked 18.0.11、DOMPurify 3.4.15 和 Mozilla PDF.js 5.6.205。原始许可、上游来源和固定版本见 [浏览器依赖索引](../workbench/site/vendor/README.md)；随分发保留各许可文件和 PDF.js 资源许可。这里记录仓库实际固定版本，不表示上游最新版本。
+
+Demo 中的 Harmonic PDF 来自 USENIX 官方公开页面 https://www.usenix.org/conference/nsdi24/presentation/lou，论文版权属于原权利人。

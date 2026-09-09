@@ -1,36 +1,7 @@
-# 合规政策
+# 文献与研究资料
 
-Grant-Master 旨在支持合法的学术搜索、证据整理和项目申请书初稿写作。
+使用合法取得的论文原件；未取得全文时记录来源及实际读到的证据范围，不能把摘要当成全文精读。来源 URL 与项目内文件分别登记，外部参考文件导入后复制到项目，之后预览和迁移使用副本。
 
-## 学术全文访问
+调研模块只提供方法与工具说明；外部账户、API、下载权限仍以实际可用条件为准。引入方法源码不会自动运行其中脚本或安装其依赖。
 
-学术搜索工作流只能自动下载合法可访问的开放全文，包括：
-
-- arXiv PDF
-- PubMed Central / Europe PMC 开放全文
-- Semantic Scholar `openAccessPdf`
-- OpenAlex 开放获取位置
-- Unpaywall 开放获取位置
-- 出版商明确标记为 Open Access 的 PDF
-- 用户手动放入 `papers/inbox/` 的本地 PDF
-
-## 付费墙边界
-
-对于标记为 `needs_institution`、`no_open_pdf`，或未确认开放获取的论文：
-
-- 不得绕过付费墙。
-- 不得搜索、访问、推荐或自动化使用 Sci-Hub、LibGen 或类似未授权来源。
-- 遇到 HTTP 403、登录跳转、授权页面、验证码或反爬拦截后，不得反复重试出版商 PDF 端点。
-- 应记录 DOI、出版社 URL、开放获取状态，以及明确原因，例如 `paywalled_do_not_bypass`。
-- 只能建议合法替代方式，例如机构图书馆访问、馆际互借、作者公开稿、开放仓储版本，或用户手动提供的本地 PDF。
-
-## 实现约束
-
-权威执行规则位于：
-
-- `references/academic-search/search-protocol.md`
-- `agents/searcher.md`
-- `skills/03-academic-search/SKILL.md`
-- `scripts/academic-search/oa-pdf-download.mjs`
-
-如果这些文件之间存在冲突，应采用更严格的规则：避免绕过付费墙，避免未授权全文访问。
+Demo 是教学材料，不代表论文事实、团队条件或研究可行性已经核验。正式申报前须针对实际项目逐项核实。

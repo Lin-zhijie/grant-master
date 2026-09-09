@@ -10,9 +10,10 @@
       "authors": "Jiaqi Lou / Xinhao Kong / Jinghan Huang / Wei Bai / Nam Sung Kim / Danyang Zhuo",
       "filename": "2024_Harmonic_RDMA_Isolation.pdf",
       "reportId": "reading-1",
-      "pdfUrl": "https://www.usenix.org/system/files/nsdi24-lou.pdf",
+      "pdfUrl": "",
       "sourceUrl": "https://www.usenix.org/conference/nsdi24/presentation/lou",
-      "status": "已精读"
+      "status": "示例报告 · 附原文 PDF",
+      "pdfId": "pdf-harmonic"
     },
     {
       "id": "paper-2",
@@ -24,7 +25,7 @@
       "reportId": "reading-2",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-3",
@@ -36,7 +37,7 @@
       "reportId": "reading-3",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-4",
@@ -48,7 +49,7 @@
       "reportId": "reading-4",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-5",
@@ -60,7 +61,7 @@
       "reportId": "reading-5",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-6",
@@ -72,7 +73,7 @@
       "reportId": "reading-6",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-7",
@@ -84,7 +85,7 @@
       "reportId": "reading-7",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-8",
@@ -96,7 +97,7 @@
       "reportId": "reading-8",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-9",
@@ -108,7 +109,7 @@
       "reportId": "reading-9",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-10",
@@ -120,7 +121,7 @@
       "reportId": "reading-10",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-11",
@@ -132,7 +133,7 @@
       "reportId": "reading-11",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-12",
@@ -144,7 +145,7 @@
       "reportId": "reading-12",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-13",
@@ -156,7 +157,7 @@
       "reportId": "reading-13",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-14",
@@ -168,7 +169,7 @@
       "reportId": "reading-14",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-15",
@@ -180,7 +181,7 @@
       "reportId": "reading-15",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-16",
@@ -192,7 +193,7 @@
       "reportId": "reading-16",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-17",
@@ -204,7 +205,7 @@
       "reportId": "reading-17",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-18",
@@ -216,7 +217,7 @@
       "reportId": "reading-18",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-19",
@@ -228,7 +229,7 @@
       "reportId": "reading-19",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-20",
@@ -240,7 +241,7 @@
       "reportId": "reading-20",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-21",
@@ -252,7 +253,7 @@
       "reportId": "reading-21",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-22",
@@ -264,7 +265,7 @@
       "reportId": "reading-22",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-23",
@@ -276,7 +277,7 @@
       "reportId": "reading-23",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-24",
@@ -288,7 +289,7 @@
       "reportId": "reading-24",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     },
     {
       "id": "paper-25",
@@ -300,7 +301,7 @@
       "reportId": "reading-25",
       "pdfUrl": "",
       "sourceUrl": "",
-      "status": "已精读"
+      "status": "示例阅读报告；未附全文"
     }
   ],
   "wordTarget": 10000,
@@ -379,153 +380,1093 @@
     },
     {
       "id": "reading-1",
-      "title": "Harmonic: Hardware-assisted RDMA Performance Isolation for Public Clouds · 精读",
+      "title": "Harmonic: Hardware-assisted RDMA Performance Isolation for Public Clouds · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-1.md"
     },
     {
       "id": "reading-2",
-      "title": "Understanding RDMA Microarchitecture Resources for Performance Isolation · 精读",
+      "title": "Understanding RDMA Microarchitecture Resources for Performance Isolation · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-2.md"
     },
     {
       "id": "reading-3",
-      "title": "PeRF: Preemption-enabled RDMA Framework · 精读",
+      "title": "PeRF: Preemption-enabled RDMA Framework · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-3.md"
     },
     {
       "id": "reading-4",
-      "title": "Palladium: A DPU-enabled Multi-Tenant Serverless Cloud over Zero-copy Multi-node RDMA Fabrics · 精读",
+      "title": "Palladium: A DPU-enabled Multi-Tenant Serverless Cloud over Zero-copy Multi-node RDMA Fabrics · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-4.md"
     },
     {
       "id": "reading-5",
-      "title": "OSMOSIS: Enabling Multi-Tenancy in Datacenter SmartNICs · 精读",
+      "title": "OSMOSIS: Enabling Multi-Tenancy in Datacenter SmartNICs · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-5.md"
     },
     {
       "id": "reading-6",
-      "title": "Closing the HPC-Cloud Convergence Gap: Multi-Tenant Slingshot RDMA for Kubernetes · 精读",
+      "title": "Closing the HPC-Cloud Convergence Gap: Multi-Tenant Slingshot RDMA for Kubernetes · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-6.md"
     },
     {
       "id": "reading-7",
-      "title": "TicTac: Accelerating Distributed Deep Learning with Communication Scheduling · 精读",
+      "title": "TicTac: Accelerating Distributed Deep Learning with Communication Scheduling · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-7.md"
     },
     {
       "id": "reading-8",
-      "title": "P3: Priority-based Parameter Propagation for Distributed DNN Training · 精读",
+      "title": "P3: Priority-based Parameter Propagation for Distributed DNN Training · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-8.md"
     },
     {
       "id": "reading-9",
-      "title": "DLCP: Domain-specific Communication Optimization for Distributed DNN Training · 精读",
+      "title": "DLCP: Domain-specific Communication Optimization for Distributed DNN Training · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-9.md"
     },
     {
       "id": "reading-10",
-      "title": "MergeComp: A Compression Scheduler for Scalable Communication-Efficient Distributed Training · 精读",
+      "title": "MergeComp: A Compression Scheduler for Scalable Communication-Efficient Distributed Training · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-10.md"
     },
     {
       "id": "reading-11",
-      "title": "DynaComm: Accelerating Distributed CNN Training between Edges and Clouds through Dynamic Communication Scheduling · 精读",
+      "title": "DynaComm: Accelerating Distributed CNN Training between Edges and Clouds through Dynamic Communication Scheduling · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-11.md"
     },
     {
       "id": "reading-12",
-      "title": "DHelix: Hiding Communication Cost in Distributed LLM Training via Micro-batch Co-execution · 精读",
+      "title": "DHelix: Hiding Communication Cost in Distributed LLM Training via Micro-batch Co-execution · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-12.md"
     },
     {
       "id": "reading-13",
-      "title": "CrossPipe: Towards Optimal Pipeline Schedules for Cross-Datacenter Training · 精读",
+      "title": "CrossPipe: Towards Optimal Pipeline Schedules for Cross-Datacenter Training · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-13.md"
     },
     {
       "id": "reading-14",
-      "title": "Arnold: Efficient Pre-Training of LLMs via Topology-Aware Communication Alignment · 精读",
+      "title": "Arnold: Efficient Pre-Training of LLMs via Topology-Aware Communication Alignment · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-14.md"
     },
     {
       "id": "reading-15",
-      "title": "Isolated Scheduling for Distributed Training Tasks in GPU Clusters (vClos) · 精读",
+      "title": "Isolated Scheduling for Distributed Training Tasks in GPU Clusters (vClos) · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-15.md"
     },
     {
       "id": "reading-16",
-      "title": "BandPilot: Towards Performance- and Contention-Aware GPU Dispatching in AI Clusters · 精读",
+      "title": "BandPilot: Towards Performance- and Contention-Aware GPU Dispatching in AI Clusters · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-16.md"
     },
     {
       "id": "reading-17",
-      "title": "When Scaling Fails: Network and Fabric Effects on Distributed GPU Training Performance · 精读",
+      "title": "When Scaling Fails: Network and Fabric Effects on Distributed GPU Training Performance · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-17.md"
     },
     {
       "id": "reading-18",
-      "title": "VCCL: An Efficient, Reliable and Observable Collective Communication Library · 精读",
+      "title": "VCCL: An Efficient, Reliable and Observable Collective Communication Library · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-18.md"
     },
     {
       "id": "reading-19",
-      "title": "OptiNIC: A Resilient and Tail-Optimal RDMA NIC for Distributed ML Workloads · 精读",
+      "title": "OptiNIC: A Resilient and Tail-Optimal RDMA NIC for Distributed ML Workloads · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-19.md"
     },
     {
       "id": "reading-20",
-      "title": "Reimagining RDMA Through the Lens of ML (Celeris) · 精读",
+      "title": "Reimagining RDMA Through the Lens of ML (Celeris) · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-20.md"
     },
     {
       "id": "reading-21",
-      "title": "An Extensible Software Transport Layer for GPU Networking · 精读",
+      "title": "An Extensible Software Transport Layer for GPU Networking · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-21.md"
     },
     {
       "id": "reading-22",
-      "title": "Network Contention-Aware Cluster Scheduling with Reinforcement Learning · 精读",
+      "title": "Network Contention-Aware Cluster Scheduling with Reinforcement Learning · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-22.md"
     },
     {
       "id": "reading-23",
-      "title": "Characterizing Compute-Communication Overlap in GPU-Accelerated Distributed Deep Learning · 精读",
+      "title": "Characterizing Compute-Communication Overlap in GPU-Accelerated Distributed Deep Learning · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-23.md"
     },
     {
       "id": "reading-24",
-      "title": "Impact of RoCE Congestion Control Policies on Distributed Training of DNNs · 精读",
+      "title": "Impact of RoCE Congestion Control Policies on Distributed Training of DNNs · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-24.md"
     },
     {
       "id": "reading-25",
-      "title": "Ethereal: Divide and Conquer Network Load Balancing in Large-Scale Distributed Training · 精读",
+      "title": "Ethereal: Divide and Conquer Network Load Balancing in Large-Scale Distributed Training · 示例阅读报告",
       "stage": 1,
       "path": "literature/reading-25.md"
+    },
+    {
+      "id": "pdf-harmonic",
+      "title": "Harmonic 原文 PDF",
+      "stage": 1,
+      "path": "literature/papers/2024_Harmonic_RDMA_Isolation.pdf"
+    },
+    {
+      "id": "output",
+      "title": "示例申请书 Word 文档",
+      "stage": 4,
+      "path": "writing/proposal.docx"
+    },
+    {
+      "id": "demo-unit-01",
+      "title": "立项依据",
+      "stage": 4,
+      "path": "writing/units/demo-unit-01.md"
+    },
+    {
+      "id": "demo-unit-04",
+      "title": "1. 研究意义",
+      "stage": 4,
+      "path": "writing/units/demo-unit-04.md"
+    },
+    {
+      "id": "demo-unit-05",
+      "title": "2. 国内外研究现状",
+      "stage": 4,
+      "path": "writing/units/demo-unit-05.md"
+    },
+    {
+      "id": "demo-unit-06",
+      "title": "2.1 RDMA多租户性能隔离",
+      "stage": 4,
+      "path": "writing/units/demo-unit-06.md"
+    },
+    {
+      "id": "demo-unit-07",
+      "title": "2.2 分布式训练通信调度",
+      "stage": 4,
+      "path": "writing/units/demo-unit-07.md"
+    },
+    {
+      "id": "demo-unit-08",
+      "title": "2.3 智算中心网络资源调度",
+      "stage": 4,
+      "path": "writing/units/demo-unit-08.md"
+    },
+    {
+      "id": "demo-unit-09",
+      "title": "3. 现有方法不足与本项目切入点",
+      "stage": 4,
+      "path": "writing/units/demo-unit-09.md"
+    },
+    {
+      "id": "demo-unit-10",
+      "title": "参考文献",
+      "stage": 4,
+      "path": "writing/units/demo-unit-10.md"
+    },
+    {
+      "id": "demo-unit-12",
+      "title": "1. 研究目标",
+      "stage": 4,
+      "path": "writing/units/demo-unit-12.md"
+    },
+    {
+      "id": "demo-unit-13",
+      "title": "2. 研究内容",
+      "stage": 4,
+      "path": "writing/units/demo-unit-13.md"
+    },
+    {
+      "id": "demo-unit-14",
+      "title": "3. 关键科学问题",
+      "stage": 4,
+      "path": "writing/units/demo-unit-14.md"
+    },
+    {
+      "id": "demo-unit-15",
+      "title": "4. 研究方案与技术路线",
+      "stage": 4,
+      "path": "writing/units/demo-unit-15.md"
+    },
+    {
+      "id": "demo-unit-16",
+      "title": "4.1 感知层：通信模式在线采集与分类",
+      "stage": 4,
+      "path": "writing/units/demo-unit-16.md"
+    },
+    {
+      "id": "demo-unit-17",
+      "title": "4.2 决策层：通信语义驱动的调度算法",
+      "stage": 4,
+      "path": "writing/units/demo-unit-17.md"
+    },
+    {
+      "id": "demo-unit-18",
+      "title": "4.3 执行层：RDMA抢占与路径控制",
+      "stage": 4,
+      "path": "writing/units/demo-unit-18.md"
+    },
+    {
+      "id": "demo-unit-19",
+      "title": "5. 特色与创新",
+      "stage": 4,
+      "path": "writing/units/demo-unit-19.md"
+    },
+    {
+      "id": "demo-unit-20",
+      "title": "6. 年度研究计划",
+      "stage": 4,
+      "path": "writing/units/demo-unit-20.md"
+    },
+    {
+      "id": "demo-unit-22",
+      "title": "1. 研究基础与可行性分析",
+      "stage": 4,
+      "path": "writing/units/demo-unit-22.md"
+    },
+    {
+      "id": "demo-unit-23",
+      "title": "2. 工作条件",
+      "stage": 4,
+      "path": "writing/units/demo-unit-23.md"
+    },
+    {
+      "id": "demo-unit-24",
+      "title": "四、其他需要说明的情况",
+      "stage": 4,
+      "path": "writing/units/demo-unit-24.md"
+    }
+  ],
+  "previousHashes": {
+    "preparation/preparation.md": "d4ce08dd0a58fa9c8ec651f9f5c5cdee34f94ee0ea3b7a94eeecc1769a392904",
+    "literature/research-plan.md": "1e22a554103147349d4fa80bd0e8cf6d893361cc03952fad1f2edf3bbca6023d",
+    "literature/perspective.md": "da603635237a55aea672538c2bbbc26b5eacf7f76bbebe432655344bbaff19af",
+    "scheme/scheme.md": "00a171311f9d07d00864ccdf4aae9e501b05f12414bffd1031111fc3b97a2b8c",
+    "scheme/decisions.md": "9b098385d8680648e2db38e3f9ce7b3217bef7947a4844f1f96459bda84e87cb",
+    "outline/outline.md": "db4b1d7432c74833d957b6de2afbbb6574808e9ef5a81341b01525984f57b56f",
+    "writing/manuscript.md": "bba584d4496b25e3c8def5fe4bbd65851853c7f086281023ded9fa9e5403a5ca",
+    "writing/assembly.md": "f2fc6f70fd826294fdb163c92b899b9c4013a6812e5746e7149c9e0109a99c4b",
+    "writing/review.md": "ba1c5aa5e78e5e7f4f164ee8699dd3dd3dda4d7c99cb425764139de7d55c1f7c",
+    "literature/reading-1.md": "472985360be78ffab2183cf18fc68cf820cec2f64d2766eea5845d9c08b1497b",
+    "literature/reading-2.md": "43f99d112ecff27411cff550192adc0f2e72dba04b6dff86ae50ca09c9cdea5d",
+    "literature/reading-3.md": "d79dc7bca1410fa8efd46cf8b10d56a136fbe37ed76a9b5e44ba11b7907e3c0d",
+    "literature/reading-4.md": "82754e7afd2712297ec907c09440075cee1d68eebc299d04c4722f79b95d4858",
+    "literature/reading-5.md": "795e179e72ce8ec57780e92caca712343f63207737a3167a16896ad47be6715a",
+    "literature/reading-6.md": "e01c13cc968954571ac1ed54c89235d44e1f9d19573ef7fabc746c589acf2eac",
+    "literature/reading-7.md": "b5f99afcf1ddf02f08a0054d6556fea7dd48ec2e3f4b423fbcdfaec2e3260764",
+    "literature/reading-8.md": "0f8a9fb1c0c47bd5dbe230ee88538fc7b8006ee4195a51454958b2782d0e02fd",
+    "literature/reading-9.md": "174db9e8bba671c13930aaab50c0ef4de57a90c12a9f7202b402347bc1013052",
+    "literature/reading-10.md": "e2167fb43291446ccf7471870591e3a61f5a92dc38d5b6ec4741b30646c39cb3",
+    "literature/reading-11.md": "2d31fcd0066b975672956220ee907ea1abf8b8554c3cf9cbf9858e31a52d97d3",
+    "literature/reading-12.md": "ec5b18f47fb467ca233ef20f022650dd80ae25e167f18b54ab5817222b33186d",
+    "literature/reading-13.md": "e80448e2136345179397a67d8a6ea1f81ce7bb357b9cb813fce1412c79791784",
+    "literature/reading-14.md": "e5dc1c0711236a39f01efbae72afee92b9eb573a8eb579bb03b4521ccae3b0ee",
+    "literature/reading-15.md": "e2bc8ee25cb1516ed657f03898876adc9b8b25857765fe85700fadf0e9ba5365",
+    "literature/reading-16.md": "d764c7cb58d97bf9b7813ad7549a3c6140357d8c0071aa80241008510a76cddc",
+    "literature/reading-17.md": "fa5a45b7304d343832d46010e807f64f7be1b56da772839987cbc66ad5e3e196",
+    "literature/reading-18.md": "12b87a574a915df1241bb2ed24c5d7bf0336ebee3527e7a7315eb2212445e3d8",
+    "literature/reading-19.md": "6aeaef725d7cab6dcf2419bbb066cb1649f533d9c5d73ae889729dfa11852ecb",
+    "literature/reading-20.md": "ef5729f4efda70b0a0d596dc95320f47672a7a68175853f711c1d09231f783f1",
+    "literature/reading-21.md": "13bf450fc08074240d827afefb7bdf709b79d1554238fdac7f87e8fb4f99aefc",
+    "literature/reading-22.md": "291a48945700eb9dfa9441bb19543d17c5533af4da694e96cf7e78b3e1a32c8c",
+    "literature/reading-23.md": "c827c6ad63291cfbf3880e30ec70eb240c6d088451ca0bd43aae3768e5a9d5df",
+    "literature/reading-24.md": "cfafe5834467083b3c640d041d6441c4d592dcecbd6f24514726e15bb9d1f69e",
+    "literature/reading-25.md": "7fc56f1952fa1e9575ba43178d8e44da25511729bb04d91959c5c6f4cfc0ca6e",
+    "literature/papers/2024_Harmonic_RDMA_Isolation.pdf": "2995c7fa33a6662ababea69674692ec687681af70f8e844ecd7b071d0347b635",
+    "writing/proposal.docx": "9ccc156df8862fed17f9237d25b5f433bb306a8a9b9c98e23eb3347feeb29f77",
+    "preparation/topic.md": "7d3ae66037d38503125568ea2455131782560ae5c8ac3b2b8db78a216041e798",
+    "writing/units/demo-unit-01.md": "acf5915a446556c132b71f07fc86d9bdb23382cb74016f65144777a0ee71d644",
+    "writing/units/demo-unit-04.md": "dff7ae1acc7095e8ff6dfc44ca05d37e4f1d354f3d616b2015a46aaffd06f586",
+    "writing/units/demo-unit-05.md": "0a4686faac37c768b63a079c9d54ec56d35a35f4161b6a080873be604654062a",
+    "writing/units/demo-unit-06.md": "9d3e148296366fe81f4219487573a4f8ff6b281439332f5ef209e0e4da511424",
+    "writing/units/demo-unit-07.md": "553fbe2f3302edc8f7ea9038e0cca11c303764f798dc32173ea213716693191e",
+    "writing/units/demo-unit-08.md": "99a9caacce2824002dad518046a572b1d5e73a31bf3017654a9f2b2a303ac3a5",
+    "writing/units/demo-unit-09.md": "121e3a060820b10bdfad018e0db77d2ff95c05333ae2460bb0faf88082bf7176",
+    "writing/units/demo-unit-10.md": "e4d3fc6b6947989f18c75d6890da2276f51a1b49b7b23a4ec6845731448a82f6",
+    "writing/units/demo-unit-12.md": "d50d68dc77bc7102d8ec15fa80aa915ec0819bcd4a2cba839a283f6930b88a63",
+    "writing/units/demo-unit-13.md": "99a76f2868b4d4dbb9e96e09d83113069577024b0d683db02d5b01ed4dfa802d",
+    "writing/units/demo-unit-14.md": "2709ed8ea543759677e598c2fbea08c021f8dce4d107e780efe87b67ea53cd17",
+    "writing/units/demo-unit-15.md": "f747fdf3aff6250c2205dc63b17174b73cd9ae9cdcb9a7773332ff01a72675f3",
+    "writing/units/demo-unit-16.md": "28bba751181d118380462824038d4f88bd02fbc4816b6ff610abc636fec84166",
+    "writing/units/demo-unit-17.md": "2e10c4efc21c54db289058e3b5556be017b5837f7de4bf3cdd1d8025e0583a8d",
+    "writing/units/demo-unit-18.md": "bcd353b19893128b0297d31a107a151486f01c22412b9f068b8601d90ca85c18",
+    "writing/units/demo-unit-19.md": "6cd922c6b3e5f750770ab1dd70991105ec542bef4d8b00731c7b9edc6cec7e5d",
+    "writing/units/demo-unit-20.md": "2c808a4ca9296716506791f0980f5d592d8c4f4c9e2f8b87a89756b29a269626",
+    "writing/units/demo-unit-22.md": "d95b7f3c2ea6d4da69b7bc5b8d4bf741faec2cb6293002437cfbefea1c8c8409",
+    "writing/units/demo-unit-23.md": "c9cb72b743d2d776f6f3c4f4fbf102fac4b6f70bbaa048c019a45be900070657",
+    "writing/units/demo-unit-24.md": "d94a42da2837e00919846dfb1bd7362fd8cffe06a55491aa10cec1e59ed936e3"
+  },
+  "bundleVersion": 2,
+  "hashes": {
+    "preparation/preparation.md": "d4ce08dd0a58fa9c8ec651f9f5c5cdee34f94ee0ea3b7a94eeecc1769a392904",
+    "literature/research-plan.md": "1e22a554103147349d4fa80bd0e8cf6d893361cc03952fad1f2edf3bbca6023d",
+    "literature/perspective.md": "da603635237a55aea672538c2bbbc26b5eacf7f76bbebe432655344bbaff19af",
+    "scheme/scheme.md": "00a171311f9d07d00864ccdf4aae9e501b05f12414bffd1031111fc3b97a2b8c",
+    "scheme/decisions.md": "9b098385d8680648e2db38e3f9ce7b3217bef7947a4844f1f96459bda84e87cb",
+    "outline/outline.md": "db4b1d7432c74833d957b6de2afbbb6574808e9ef5a81341b01525984f57b56f",
+    "writing/manuscript.md": "d5626d80f75f130c8aca9e622991717f16bb94ebd1b58d13f78c75e9df1540b2",
+    "writing/assembly.md": "f2fc6f70fd826294fdb163c92b899b9c4013a6812e5746e7149c9e0109a99c4b",
+    "writing/review.md": "ba1c5aa5e78e5e7f4f164ee8699dd3dd3dda4d7c99cb425764139de7d55c1f7c",
+    "literature/reading-1.md": "472985360be78ffab2183cf18fc68cf820cec2f64d2766eea5845d9c08b1497b",
+    "literature/reading-2.md": "43f99d112ecff27411cff550192adc0f2e72dba04b6dff86ae50ca09c9cdea5d",
+    "literature/reading-3.md": "d79dc7bca1410fa8efd46cf8b10d56a136fbe37ed76a9b5e44ba11b7907e3c0d",
+    "literature/reading-4.md": "82754e7afd2712297ec907c09440075cee1d68eebc299d04c4722f79b95d4858",
+    "literature/reading-5.md": "795e179e72ce8ec57780e92caca712343f63207737a3167a16896ad47be6715a",
+    "literature/reading-6.md": "e01c13cc968954571ac1ed54c89235d44e1f9d19573ef7fabc746c589acf2eac",
+    "literature/reading-7.md": "b5f99afcf1ddf02f08a0054d6556fea7dd48ec2e3f4b423fbcdfaec2e3260764",
+    "literature/reading-8.md": "0f8a9fb1c0c47bd5dbe230ee88538fc7b8006ee4195a51454958b2782d0e02fd",
+    "literature/reading-9.md": "174db9e8bba671c13930aaab50c0ef4de57a90c12a9f7202b402347bc1013052",
+    "literature/reading-10.md": "e2167fb43291446ccf7471870591e3a61f5a92dc38d5b6ec4741b30646c39cb3",
+    "literature/reading-11.md": "2d31fcd0066b975672956220ee907ea1abf8b8554c3cf9cbf9858e31a52d97d3",
+    "literature/reading-12.md": "ec5b18f47fb467ca233ef20f022650dd80ae25e167f18b54ab5817222b33186d",
+    "literature/reading-13.md": "e80448e2136345179397a67d8a6ea1f81ce7bb357b9cb813fce1412c79791784",
+    "literature/reading-14.md": "e5dc1c0711236a39f01efbae72afee92b9eb573a8eb579bb03b4521ccae3b0ee",
+    "literature/reading-15.md": "e2bc8ee25cb1516ed657f03898876adc9b8b25857765fe85700fadf0e9ba5365",
+    "literature/reading-16.md": "d764c7cb58d97bf9b7813ad7549a3c6140357d8c0071aa80241008510a76cddc",
+    "literature/reading-17.md": "fa5a45b7304d343832d46010e807f64f7be1b56da772839987cbc66ad5e3e196",
+    "literature/reading-18.md": "12b87a574a915df1241bb2ed24c5d7bf0336ebee3527e7a7315eb2212445e3d8",
+    "literature/reading-19.md": "6aeaef725d7cab6dcf2419bbb066cb1649f533d9c5d73ae889729dfa11852ecb",
+    "literature/reading-20.md": "ef5729f4efda70b0a0d596dc95320f47672a7a68175853f711c1d09231f783f1",
+    "literature/reading-21.md": "13bf450fc08074240d827afefb7bdf709b79d1554238fdac7f87e8fb4f99aefc",
+    "literature/reading-22.md": "291a48945700eb9dfa9441bb19543d17c5533af4da694e96cf7e78b3e1a32c8c",
+    "literature/reading-23.md": "c827c6ad63291cfbf3880e30ec70eb240c6d088451ca0bd43aae3768e5a9d5df",
+    "literature/reading-24.md": "cfafe5834467083b3c640d041d6441c4d592dcecbd6f24514726e15bb9d1f69e",
+    "literature/reading-25.md": "7fc56f1952fa1e9575ba43178d8e44da25511729bb04d91959c5c6f4cfc0ca6e",
+    "literature/papers/2024_Harmonic_RDMA_Isolation.pdf": "2995c7fa33a6662ababea69674692ec687681af70f8e844ecd7b071d0347b635",
+    "writing/proposal.docx": "6e2274a72249ae4cc9ef53884dd99675343ff4943f966c201fdd3ac66d483937",
+    "preparation/topic.md": "7d3ae66037d38503125568ea2455131782560ae5c8ac3b2b8db78a216041e798",
+    "writing/units/demo-unit-01.md": "acf5915a446556c132b71f07fc86d9bdb23382cb74016f65144777a0ee71d644",
+    "writing/units/demo-unit-04.md": "dff7ae1acc7095e8ff6dfc44ca05d37e4f1d354f3d616b2015a46aaffd06f586",
+    "writing/units/demo-unit-05.md": "0a4686faac37c768b63a079c9d54ec56d35a35f4161b6a080873be604654062a",
+    "writing/units/demo-unit-06.md": "9d3e148296366fe81f4219487573a4f8ff6b281439332f5ef209e0e4da511424",
+    "writing/units/demo-unit-07.md": "553fbe2f3302edc8f7ea9038e0cca11c303764f798dc32173ea213716693191e",
+    "writing/units/demo-unit-08.md": "99a9caacce2824002dad518046a572b1d5e73a31bf3017654a9f2b2a303ac3a5",
+    "writing/units/demo-unit-09.md": "121e3a060820b10bdfad018e0db77d2ff95c05333ae2460bb0faf88082bf7176",
+    "writing/units/demo-unit-10.md": "e4d3fc6b6947989f18c75d6890da2276f51a1b49b7b23a4ec6845731448a82f6",
+    "writing/units/demo-unit-12.md": "d50d68dc77bc7102d8ec15fa80aa915ec0819bcd4a2cba839a283f6930b88a63",
+    "writing/units/demo-unit-13.md": "f065a4551a0865d322432d540b31f68a503b5d594337299e5ee4c54f546b295b",
+    "writing/units/demo-unit-14.md": "2709ed8ea543759677e598c2fbea08c021f8dce4d107e780efe87b67ea53cd17",
+    "writing/units/demo-unit-15.md": "f747fdf3aff6250c2205dc63b17174b73cd9ae9cdcb9a7773332ff01a72675f3",
+    "writing/units/demo-unit-16.md": "28bba751181d118380462824038d4f88bd02fbc4816b6ff610abc636fec84166",
+    "writing/units/demo-unit-17.md": "2e10c4efc21c54db289058e3b5556be017b5837f7de4bf3cdd1d8025e0583a8d",
+    "writing/units/demo-unit-18.md": "bcd353b19893128b0297d31a107a151486f01c22412b9f068b8601d90ca85c18",
+    "writing/units/demo-unit-19.md": "6cd922c6b3e5f750770ab1dd70991105ec542bef4d8b00731c7b9edc6cec7e5d",
+    "writing/units/demo-unit-20.md": "2c808a4ca9296716506791f0980f5d592d8c4f4c9e2f8b87a89756b29a269626",
+    "writing/units/demo-unit-22.md": "f88ecd958caebe1a9db7daf08b6ffbb7b85fe7b91463a79eba1c55de4693ab96",
+    "writing/units/demo-unit-23.md": "c9cb72b743d2d776f6f3c4f4fbf102fac4b6f70bbaa048c019a45be900070657",
+    "writing/units/demo-unit-24.md": "d94a42da2837e00919846dfb1bd7362fd8cffe06a55491aa10cec1e59ed936e3"
+  },
+  "previousSettings": {
+    "wordTarget": 10000,
+    "allocations": [
+      {
+        "title": "立项依据",
+        "words": 3000
+      },
+      {
+        "title": "研究内容",
+        "words": 4500
+      },
+      {
+        "title": "研究基础",
+        "words": 1500
+      },
+      {
+        "title": "其他说明",
+        "words": 1000
+      }
+    ],
+    "papers": [
+      {
+        "id": "paper-1",
+        "title": "Harmonic: Hardware-assisted RDMA Performance Isolation for Public Clouds",
+        "year": 2024,
+        "venue": "NSDI (CCF-A)",
+        "authors": "Jiaqi Lou / Xinhao Kong / Jinghan Huang / Wei Bai / Nam Sung Kim / Danyang Zhuo",
+        "filename": "2024_Harmonic_RDMA_Isolation.pdf",
+        "reportId": "reading-1",
+        "pdfUrl": "https://www.usenix.org/system/files/nsdi24-lou.pdf",
+        "sourceUrl": "https://www.usenix.org/conference/nsdi24/presentation/lou",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-2",
+        "title": "Understanding RDMA Microarchitecture Resources for Performance Isolation",
+        "year": 2023,
+        "venue": "NSDI (CCF-A)",
+        "authors": "Xinhao Kong / Jingrong Chen / Wei Bai / Yechen Xu / Mahmoud Elhaddad / Shachar Raindel / Jitendra Padhye / Alvin R. Lebeck / Danyang Zhuo",
+        "filename": "2023_Husky_RDMA_Microarchitecture.pdf",
+        "reportId": "reading-2",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-3",
+        "title": "PeRF: Preemption-enabled RDMA Framework",
+        "year": 2024,
+        "venue": "USENIX ATC (CCF-A)",
+        "authors": "Sugi Lee / Mingyu Choi / Ikjun Yeom / Younghoon Kim",
+        "filename": "2024_PeRF_Preemption_RDMA.pdf",
+        "reportId": "reading-3",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-4",
+        "title": "Palladium: A DPU-enabled Multi-Tenant Serverless Cloud over Zero-copy Multi-node RDMA Fabrics",
+        "year": 2025,
+        "venue": "SIGCOMM (CCF-A)",
+        "authors": "Shixiong Qi / Songyu Zhang / K. K. Ramakrishnan / Diman Z. Tootaghaj / Hardik Soni / Puneet Sharma",
+        "filename": "2505.11339.pdf",
+        "reportId": "reading-4",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-5",
+        "title": "OSMOSIS: Enabling Multi-Tenancy in Datacenter SmartNICs",
+        "year": 2023,
+        "venue": "USENIX ATC (CCF-A)",
+        "authors": "ETH Zurich",
+        "filename": "2023_OSMOSIS_SmartNIC_MultiTenant.pdf",
+        "reportId": "reading-5",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-6",
+        "title": "Closing the HPC-Cloud Convergence Gap: Multi-Tenant Slingshot RDMA for Kubernetes",
+        "year": 2025,
+        "venue": "IEEE Cluster 2025",
+        "authors": "Philipp A. Friese / Ahmed Eleliemy / Utz-Uwe Haus / Martin Schulz",
+        "filename": "2508.09663.pdf",
+        "reportId": "reading-6",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-7",
+        "title": "TicTac: Accelerating Distributed Deep Learning with Communication Scheduling",
+        "year": 2018,
+        "venue": "MLSys",
+        "authors": "Sayed Hadi Hashemi / Sangeetha Abdu Jyothi / Roy H. Campbell",
+        "filename": "2018_TicTac_Accelerating_Distributed_Deep_Learning_with_Communication_Scheduling_1b759e2b78e6.pdf",
+        "reportId": "reading-7",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-8",
+        "title": "P3: Priority-based Parameter Propagation for Distributed DNN Training",
+        "year": 2019,
+        "venue": "SysML",
+        "authors": "Anand Jayarajan / Jinliang Wei / Garth Gibson / Alexandra Fedorova / Gennady Pekhimenko",
+        "filename": "2019_Priority-based_Parameter_Propagation_for_Distributed_DNN_Training_cba7a84c34a0.pdf",
+        "reportId": "reading-8",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-9",
+        "title": "DLCP: Domain-specific Communication Optimization for Distributed DNN Training",
+        "year": 2020,
+        "venue": "arXiv",
+        "authors": "Hao Wang / Jingrong Chen / Xinchen Wan / Han Tian / Jiacheng Xia / Gaoxiong Zeng / Weiyan Wang / Kai Chen / Wei Bai / Junchen Jiang",
+        "filename": "2020_Domain-specific_Communication_Optimization_for_Distributed_DNN_Training_d6a21b768315.pdf",
+        "reportId": "reading-9",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-10",
+        "title": "MergeComp: A Compression Scheduler for Scalable Communication-Efficient Distributed Training",
+        "year": 2021,
+        "venue": "arXiv",
+        "authors": "Zhuang Wang / Xinyu Wu / T.S. Eugene Ng",
+        "filename": "2021_MergeComp_A_Compression_Scheduler_for_Scalable_Communication-Efficient_Distribut_52e8177931fb.pdf",
+        "reportId": "reading-10",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-11",
+        "title": "DynaComm: Accelerating Distributed CNN Training between Edges and Clouds through Dynamic Communication Scheduling",
+        "year": 2021,
+        "venue": "IEEE JSAC (CCF-A)",
+        "authors": "Shangming Cai / Dongsheng Wang / Haixia Wang / Yongqiang Lyu / Guangquan Xu / Xi Zheng / Athanasios V. Vasilakos",
+        "filename": "2021_DynaComm_Accelerating_Distributed_CNN_Training_between_Edges_and_Clouds_through__ef0a266b4997.pdf",
+        "reportId": "reading-11",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-12",
+        "title": "DHelix: Hiding Communication Cost in Distributed LLM Training via Micro-batch Co-execution",
+        "year": 2024,
+        "venue": "arXiv",
+        "authors": "Haiquan Wang / Chaoyi Ruan / Jia He / Jiaqi Ruan / Chengjie Tang / Xiaosong Ma / Cheng Li",
+        "filename": "2024_DHelix_Hiding_Communication_Cost_in_Distributed_LLM_Training_via_Micro-batch_Co-_a27be85edb8b.pdf",
+        "reportId": "reading-12",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-13",
+        "title": "CrossPipe: Towards Optimal Pipeline Schedules for Cross-Datacenter Training",
+        "year": 2025,
+        "venue": "USENIX ATC (CCF-A)",
+        "authors": "Tiancheng Chen / Ales Kubicek / Langwen Huang / Torsten Hoefler",
+        "filename": "2025_CrossPipe_Towards_Optimal_Pipeline_Schedules_for_Cross-Datacenter_Training_6f22ba8447dc.pdf",
+        "reportId": "reading-13",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-14",
+        "title": "Arnold: Efficient Pre-Training of LLMs via Topology-Aware Communication Alignment",
+        "year": 2025,
+        "venue": "NeurIPS (CCF-A)",
+        "authors": "Guoliang He / Youhe Jiang / Wencong Xiao / Kaihua Jiang / Binhang Yuan / Eiko Yoneki",
+        "filename": "2509.15940.pdf",
+        "reportId": "reading-14",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-15",
+        "title": "Isolated Scheduling for Distributed Training Tasks in GPU Clusters (vClos)",
+        "year": 2023,
+        "venue": "arXiv",
+        "authors": "Xinchi Han / Weihao Jiang / Peirui Cao / Shizhen Zhao",
+        "filename": "2308.05692.pdf",
+        "reportId": "reading-15",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-16",
+        "title": "BandPilot: Towards Performance- and Contention-Aware GPU Dispatching in AI Clusters",
+        "year": 2025,
+        "venue": "arXiv",
+        "authors": "Kunming Zhang / Hanlong Liao / Junyu Xue / Deke Guo / Guoming Tang",
+        "filename": "2025_BandPilot_2506.15595.pdf",
+        "reportId": "reading-16",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-17",
+        "title": "When Scaling Fails: Network and Fabric Effects on Distributed GPU Training Performance",
+        "year": 2026,
+        "venue": "arXiv",
+        "authors": "Dinesh Gopalan / Ratul Ali",
+        "filename": "2603.04424.pdf",
+        "reportId": "reading-17",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-18",
+        "title": "VCCL: An Efficient, Reliable and Observable Collective Communication Library",
+        "year": 2025,
+        "venue": "arXiv",
+        "authors": "Mingjun Zhang / Xiaohe Hu / Menghao Zhang / Mingwei Xu / Chunming Hu",
+        "filename": "2025_VCCL_2510.00991.pdf",
+        "reportId": "reading-18",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-19",
+        "title": "OptiNIC: A Resilient and Tail-Optimal RDMA NIC for Distributed ML Workloads",
+        "year": 2025,
+        "venue": "arXiv",
+        "authors": "Ertza Warraich / Ali Imran / Annus Zulfiqar / Shay Vargaftik / Sonia Fahmy / Muhammad Shahbaz",
+        "filename": "2025_OptiNIC_RDMA_ML.pdf",
+        "reportId": "reading-19",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-20",
+        "title": "Reimagining RDMA Through the Lens of ML (Celeris)",
+        "year": 2025,
+        "venue": "IEEE Computer Architecture Letters",
+        "authors": "Ertza Warraich / Ali Imran / Annus Zulfiqar / Shay Vargaftik / Sonia Fahmy / Muhammad Shahbaz",
+        "filename": "2510.16606.pdf",
+        "reportId": "reading-20",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-21",
+        "title": "An Extensible Software Transport Layer for GPU Networking",
+        "year": 2025,
+        "venue": "arXiv",
+        "authors": "Yang Zhou / Zhongjie Chen / Ziming Mao / et al.",
+        "filename": "2504.17307.pdf",
+        "reportId": "reading-21",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-22",
+        "title": "Network Contention-Aware Cluster Scheduling with Reinforcement Learning",
+        "year": 2023,
+        "venue": "arXiv",
+        "authors": "Junyeol Ryu / Jeongyoon Eo",
+        "filename": "2310.20209.pdf",
+        "reportId": "reading-22",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-23",
+        "title": "Characterizing Compute-Communication Overlap in GPU-Accelerated Distributed Deep Learning",
+        "year": 2025,
+        "venue": "arXiv",
+        "authors": "Seonho Lee / Jihwan Oh / Junkyum Kim / Seokjin Go / Jongse Park / Divya Mahajan",
+        "filename": "2025_ComputeCommOverlap_2507.03114.pdf",
+        "reportId": "reading-23",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-24",
+        "title": "Impact of RoCE Congestion Control Policies on Distributed Training of DNNs",
+        "year": 2022,
+        "venue": "arXiv",
+        "authors": "Tarannum Khan / Saeed Rashidi / Srinivas Sridharan / Pallavi Shurpali / Aditya Akella / Tushar Krishna",
+        "filename": "2207.10898.pdf",
+        "reportId": "reading-24",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      },
+      {
+        "id": "paper-25",
+        "title": "Ethereal: Divide and Conquer Network Load Balancing in Large-Scale Distributed Training",
+        "year": 2024,
+        "venue": "arXiv",
+        "authors": "Vamsi Addanki / Prateesh Goyal / Ilias Marinos / Stefan Schmid",
+        "filename": "2407.00550.pdf",
+        "reportId": "reading-25",
+        "pdfUrl": "",
+        "sourceUrl": "",
+        "status": "已精读"
+      }
+    ]
+  },
+  "unitPlan": [
+    {
+      "id": "demo-unit-01",
+      "section": "立项依据",
+      "title": "立项依据",
+      "targetWords": 28,
+      "headingLevel": 2,
+      "purpose": "围绕“立项依据”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-02",
+      "section": "立项依据",
+      "title": "面向高性能分布式训练的网络资源智能调度方法研究",
+      "targetWords": 0,
+      "headingLevel": 1,
+      "purpose": "围绕“面向高性能分布式训练的网络资源智能调度方法研究”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [],
+      "evidence": [],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-03",
+      "section": "立项依据",
+      "title": "一、立项依据",
+      "targetWords": 0,
+      "headingLevel": 1,
+      "purpose": "围绕“一、立项依据”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [],
+      "evidence": [],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-04",
+      "section": "立项依据",
+      "title": "1. 研究意义",
+      "targetWords": 584,
+      "headingLevel": 2,
+      "purpose": "围绕“1. 研究意义”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-05",
+      "section": "立项依据",
+      "title": "2. 国内外研究现状",
+      "targetWords": 89,
+      "headingLevel": 2,
+      "purpose": "围绕“2. 国内外研究现状”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-06",
+      "section": "立项依据",
+      "title": "2.1 RDMA多租户性能隔离",
+      "targetWords": 508,
+      "headingLevel": 3,
+      "purpose": "围绕“2.1 RDMA多租户性能隔离”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-07",
+      "section": "立项依据",
+      "title": "2.2 分布式训练通信调度",
+      "targetWords": 544,
+      "headingLevel": 3,
+      "purpose": "围绕“2.2 分布式训练通信调度”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-08",
+      "section": "立项依据",
+      "title": "2.3 智算中心网络资源调度",
+      "targetWords": 444,
+      "headingLevel": 3,
+      "purpose": "围绕“2.3 智算中心网络资源调度”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-09",
+      "section": "立项依据",
+      "title": "3. 现有方法不足与本项目切入点",
+      "targetWords": 640,
+      "headingLevel": 2,
+      "purpose": "围绕“3. 现有方法不足与本项目切入点”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-10",
+      "section": "立项依据",
+      "title": "参考文献",
+      "targetWords": 163,
+      "headingLevel": 3,
+      "purpose": "围绕“参考文献”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-11",
+      "section": "研究内容",
+      "title": "二、研究内容",
+      "targetWords": 0,
+      "headingLevel": 1,
+      "purpose": "围绕“二、研究内容”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [],
+      "evidence": [],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-12",
+      "section": "研究内容",
+      "title": "1. 研究目标",
+      "targetWords": 358,
+      "headingLevel": 2,
+      "purpose": "围绕“1. 研究目标”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-13",
+      "section": "研究内容",
+      "title": "2. 研究内容",
+      "targetWords": 1413,
+      "headingLevel": 2,
+      "purpose": "围绕“2. 研究内容”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-14",
+      "section": "研究内容",
+      "title": "3. 关键科学问题",
+      "targetWords": 542,
+      "headingLevel": 2,
+      "purpose": "围绕“3. 关键科学问题”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-15",
+      "section": "研究内容",
+      "title": "4. 研究方案与技术路线",
+      "targetWords": 144,
+      "headingLevel": 2,
+      "purpose": "围绕“4. 研究方案与技术路线”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-16",
+      "section": "研究内容",
+      "title": "4.1 感知层：通信模式在线采集与分类",
+      "targetWords": 279,
+      "headingLevel": 3,
+      "purpose": "围绕“4.1 感知层：通信模式在线采集与分类”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-17",
+      "section": "研究内容",
+      "title": "4.2 决策层：通信语义驱动的调度算法",
+      "targetWords": 349,
+      "headingLevel": 3,
+      "purpose": "围绕“4.2 决策层：通信语义驱动的调度算法”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-18",
+      "section": "研究内容",
+      "title": "4.3 执行层：RDMA抢占与路径控制",
+      "targetWords": 373,
+      "headingLevel": 3,
+      "purpose": "围绕“4.3 执行层：RDMA抢占与路径控制”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-19",
+      "section": "研究内容",
+      "title": "5. 特色与创新",
+      "targetWords": 586,
+      "headingLevel": 2,
+      "purpose": "围绕“5. 特色与创新”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-20",
+      "section": "研究内容",
+      "title": "6. 年度研究计划",
+      "targetWords": 456,
+      "headingLevel": 2,
+      "purpose": "围绕“6. 年度研究计划”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-21",
+      "section": "研究基础",
+      "title": "三、研究基础",
+      "targetWords": 0,
+      "headingLevel": 1,
+      "purpose": "围绕“三、研究基础”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [],
+      "evidence": [],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-22",
+      "section": "研究基础",
+      "title": "1. 研究基础与可行性分析",
+      "targetWords": 1052,
+      "headingLevel": 2,
+      "purpose": "围绕“1. 研究基础与可行性分析”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-23",
+      "section": "研究基础",
+      "title": "2. 工作条件",
+      "targetWords": 448,
+      "headingLevel": 2,
+      "purpose": "围绕“2. 工作条件”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
+    },
+    {
+      "id": "demo-unit-24",
+      "section": "其他说明",
+      "title": "四、其他需要说明的情况",
+      "targetWords": 1000,
+      "headingLevel": 1,
+      "purpose": "围绕“四、其他需要说明的情况”完成本节论证，与完整方案和相邻单元衔接。",
+      "paragraphSlots": [
+        "按现有教学正文展示论点、解释与项目关系；正式研究时按证据细化段落。"
+      ],
+      "evidence": [
+        "scheme",
+        "perspective"
+      ],
+      "constraints": "教学拆分；不添加未核实事实，不重复相邻单元内容。"
     }
   ]
 }

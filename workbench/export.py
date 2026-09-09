@@ -25,11 +25,12 @@ def convert(source, root, template=None):
         raise ValueError('缺少 Pandoc：请在服务所在环境安装 pandoc 后重试导出。')
     template = Path(template) if template else Path(root) / 'preparation/references/Template.docx'
     if not valid_reference(template):
-        template = Path(__file__).resolve().parents[1] / 'skills/11-output/references/default_reference.docx'
+        template = Path(__file__).resolve().parents[1] / 'assets/default_reference.docx'
     if not valid_reference(template):
         raise ValueError('项目模板和内置 reference-doc 都缺少所需样式。')
+    # 内置模板是共用工具资产；用户上传的课题模板直接按原位置使用。
     # 临时输出与最终文档分离，失败不会破坏已有交付物。
-    with tempfile.TemporaryDirectory(prefix='gm-export-') as directory:
+    with tempfile.TemporaryDirectory(prefix='gm-export-', dir=root) as directory:
         output = Path(directory) / 'proposal.docx'
         reference = Path(directory) / 'reference.docx'
         # Word 可使用本地化 styleId；按样式名称规范化 ID，并同步继承关系。

@@ -1,3 +1,5 @@
+> 教学示例：此报告用于展示阅读记录结构。本项目未附此论文原文，不能将该记录作为已核实全文的证明。
+
 # An Extensible Software Transport Layer for GPU Networking (UCCL)
 
 **作者**: Yang Zhou, Zhongjie Chen, Ziming Mao, ChonLam Lao, Shuo Yang, Pravein Govindan Kannan, Jiaqi Gao, Yilong Zhao, Yongji Wu, Kaichao You, Fengyuan Ren, Zhiying Xu, Costin Raiciu, Ion Stoica

@@ -1,0 +1,2 @@
+# Windows 启动脚本在仓库中规范化文本，检出时使用 CRLF。
+*.cmd text eol=crlf

@@ -2,6 +2,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { execSync } from 'node:child_process';
 
 function parseArgs(argv) {
@@ -229,7 +230,8 @@ async function main() {
   console.log(JSON.stringify(countStatuses(manifest)));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// 按标准文件 URL 比较命令入口，兼容 Windows 路径。
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((error) => {
     console.error(`ERROR: ${error.message}`);
     process.exit(1);

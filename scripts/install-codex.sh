@@ -9,4 +9,5 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 
-node "${ROOT_DIR}/scripts/codex/install-codex.mjs"
+# 保留所有参数及 Node 的退出状态。
+exec node "${ROOT_DIR}/scripts/codex/install-codex.mjs" "$@"

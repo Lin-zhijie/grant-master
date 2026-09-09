@@ -24,6 +24,55 @@ REPORT = '# 集成验收报告\n\n## 依据\n\n'+('本段用于验证文件传�
 
 
 class WorkbenchTest(unittest.TestCase):
+    def test_shared_research_assets(self):
+        """多个课题共用经验、方法和默认模板，只有课题资料落项目。"""
+        from export import convert
+        local = Store(self.root, self.root / 'shared-data', seed=False)
+        first = local.create('first')
+        second = local.create('second')
+        for project in (first, second):
+            context = local.context(project['id'])
+            self.assertFalse((Path(project['root']) / 'guidance').exists())
+            self.assertFalse((Path(project['root']) / 'literature/methods').exists())
+            for file in [context['researchInstructions'], *context['stageGuidance'].values()]:
+                self.assertTrue(Path(file).is_file())
+                self.assertFalse(Path(file).is_relative_to(Path(project['root'])))
+        self.assertEqual(first['researchModule']['entryPath'], second['researchModule']['entryPath'])
+        source = Path(first['root']) / 'writing/manuscript.md'
+        source.write_text(REPORT, encoding='utf-8')
+        content, template = convert(source, first['root'])
+        self.assertTrue(content.startswith(b'PK'))
+        self.assertFalse((Path(first['root']) / 'preparation/references/Template.docx').exists())
+        self.assertEqual(Path(template).name, 'default_reference.docx')
+
+    def test_fixed_method_migration(self):
+        """旧选择迁移不触碰稿件、历史或完成状态，归档项目也能读取方法。"""
+        import providers
+        local = Store(self.root, self.root / 'method-data', seed=False)
+        p = local.create('原有课题')
+        p.update(researchModule=dict(id='custom-example', revision='old', root='/original/method'),
+                 methodReadRevision='old-receipt', completed=[True] * 5, archived=True,
+                 userRevision=7, changesReadRevision=5)
+        original = p['root']
+        topic = Path(original) / 'preparation/topic.md'
+        topic.write_text('# 保留用户课题', encoding='utf-8')
+        with local.lock:
+            local.save()
+        recovered = Store(self.root, local.data, seed=False)
+        project = recovered.project(p['id'])
+        self.assertEqual(project['root'], original)
+        self.assertEqual(topic.read_text('utf-8'), '# 保留用户课题')
+        self.assertEqual(project['completed'], [True] * 5)
+        self.assertEqual((project['userRevision'], project['changesReadRevision']), (7, 5))
+        self.assertEqual(project['researchModule']['id'], 'academic-search')
+        self.assertEqual(project['researchMethodHistory'][0]['id'], 'custom-example')
+        self.assertNotIn('methodReadRevision', project)
+        self.assertEqual(recovered.read_updates(p['id'], 'method')['body'], providers.instructions())
+        again = Store(self.root, local.data, seed=False)
+        self.assertEqual(len(again.project(p['id'])['researchMethodHistory']), 1)
+        self.assertFalse((Path(original) / 'literature/methods').exists())
+        self.assertNotIn('researchModules', recovered.snapshot())
+
     def test_portable_demo_bundle(self):
         """没有运行状态的新克隆与异地工作区均读取同一批真实文件，重启保留编辑。"""
         clone = self.root / 'clone'
@@ -32,6 +81,7 @@ class WorkbenchTest(unittest.TestCase):
         bundle.mkdir(parents=True)
         shutil.copyfile(original / 'demo.json', bundle / 'demo.json')
         shutil.copytree(original / 'projects/demo', bundle / 'projects/demo')
+        shutil.copytree(original.parent / 'references/stages', clone / 'references/stages')
         # 修改真实 Markdown，验证初始化不是读取另一份正文快照。
         manuscript = bundle / 'projects/demo/writing/manuscript.md'
         manuscript.write_text(REPORT, encoding='utf-8')
@@ -51,6 +101,9 @@ class WorkbenchTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
+        self.home_patch = patch('store.Path.home', return_value=self.root / 'home')
+        self.home_patch.start()
+        self.addCleanup(self.home_patch.stop)
         self.start()
         self.call('create', {'name': '集成验收课题', 'id': 'test'})
 
@@ -90,7 +143,20 @@ class WorkbenchTest(unittest.TestCase):
         return self.get('/api/context?project='+pid)
 
     def publish(self, did, stage, body=REPORT, base=None):
-        return self.call('publish', dict(id=did, stage=stage, title=did, body=body, base_revision=base))
+        self.read_pending()
+        if stage == 1:
+            subprocess.run(self.cli('method','--project','test'),capture_output=True,check=True)
+        if did == 'outline' and body == REPORT:
+            body = '# 完整大纲\n\n' + '\n\n'.join('## '+a['title']+'\n\n目标字数：'+str(a['words'])+' 字\n\n'+REPORT.split('## 依据\n\n')[-1] for a in self.context()['allocations'])
+        unit = next((u for u in self.context()['writingUnits'] if u['id'] == did), {})
+        # 单元夹具使用计划标题，报告正文作为普通段落保留。
+        if unit and body.startswith('# 集成验收报告'):
+            body = '#' * unit['headingLevel'] + ' ' + unit['title'] + '\n\n' + body.replace('# 集成验收报告', '集成验收报告', 1).replace('## 依据', '依据', 1).replace('## 验证', '验证', 1)
+        return self.call('publish', dict(id=did, stage=stage, title=did, body=body, base_revision=base, unit_revision=unit.get('definitionRevision'), evidence_revisions=unit.get('evidenceRevisions'), outline_revision=self.context()['outlineStatus']['revision']))
+
+    def read_pending(self):
+        while self.context().get('userRevision',0)>self.context().get('changesReadRevision',0):
+            subprocess.run(self.cli('changes','--project','test'),capture_output=True,check=True)
 
     def cli(self, *args):
         return [sys.executable, str(Path(__file__).parent/'gm.py'), '--connection', str(self.connection), *args]
@@ -112,6 +178,11 @@ class WorkbenchTest(unittest.TestCase):
         self.call('finish', {'stage': 2})
         self.call('allocate', dict(target=1000, allocations=[dict(title='研究内容', words=1000)]), human=True)
         self.publish('outline', 3)
+        self.call('finish', {'stage': 1})
+        self.call('finish', {'stage': 2})
+        with self.assertRaises(HTTPError):
+            self.call('finish', {'stage': 3})
+        self.call('plan-units', dict(base_revision=None, units=[dict(id=did,section='研究内容',title=did,targetWords=500,purpose='验证单元论证任务',evidence=['scheme']) for did in ['unit-a','unit-b']]))
         self.call('finish', {'stage': 3})
         self.publish('unit-a', 4)
         self.publish('unit-b', 4, REPORT.replace('依据', '验证'))
@@ -134,13 +205,63 @@ class WorkbenchTest(unittest.TestCase):
         self.call('export')
         self.call('finish', {'stage': 4})
         self.assertFalse((Path(self.context()['root'])/'workflow/proposal_state.yaml').exists())
-        persisted = json.loads(self.server.store.path.read_text('utf-8'))
-        self.assertTrue(all('body' not in d for d in persisted['projects'][0]['docs']))
+        persisted = json.loads((Path(self.context()['root']) / '.grant-master-project.json').read_text('utf-8'))
+        self.assertTrue(all('body' not in d for d in persisted['project']['docs']))
         # 全文修订后，已审阅和交付状态随之过期。
         self.publish('manuscript', 4, REPORT+'\n人工补充。', manuscript['revision'])
         self.assertFalse(self.context()['completed'][4])
         with self.assertRaises(HTTPError):
             self.call('export')
+
+    def test_unit_plan_versions_revision_and_merge(self):
+        """计划、稿件、证据和全文合并的版本链不能由旧稿或外部编辑绕过。"""
+        self.call('allocate', dict(target=1000, allocations=[dict(title='研究内容', words=1000)]), human=True)
+        self.publish('outline', 3)
+        evidence = self.publish('evidence', 2)
+        plan = [dict(id=did,section='研究内容',title=did,targetWords=words,purpose='论证核心机制',evidence=['evidence']) for did,words in [('heading',0),('part-a',500),('part-b',500)]]
+        saved = self.call('plan-units', dict(base_revision=None,units=plan))
+        with self.assertRaises(HTTPError):
+            self.call('plan-units', dict(base_revision=None,units=plan))
+        with self.assertRaises(HTTPError):
+            self.call('assemble')
+        a = self.publish('part-a', 4)
+        b = self.publish('part-b', 4)
+        with self.assertRaises(HTTPError):
+            self.call('assemble',dict(units=['part-b','part-a','heading']))
+        manuscript = self.call('assemble')
+        self.assertTrue(self.context()['assemblyCurrent'])
+        self.call('revise-units',dict(units=['part-a'],reason='补充机制解释'))
+        self.assertEqual(next(u for u in self.context()['writingUnits'] if u['id']=='part-a')['status'],'needs_revision')
+        manual = self.publish('manuscript',4,REPORT+'人工全文修改。',manuscript['revision'])
+        a = self.publish('part-a',4,REPORT+'单元更新。',a['revision'])
+        with self.assertRaises(HTTPError):
+            self.call('assemble')
+        with self.assertRaises(HTTPError):
+            self.call('review',dict(revision=manual['revision'],passed=True))
+        ctx = self.context()
+        merged = self.publish('manuscript',4,REPORT+'单元更新。人工全文修改。',manual['revision'])
+        self.call('confirm-assembly',dict(revision=merged['revision'],plan_revision=ctx['unitPlanRevision'],unit_revisions={u['id']:u['contentRevision'] for u in ctx['writingUnits']}))
+        self.assertTrue(self.context()['assemblyCurrent'])
+        old_definition = next(u for u in ctx['writingUnits'] if u['id']=='part-a')['definitionRevision']
+        plan[1]['targetWords'],plan[2]['targetWords']=600,400
+        self.call('plan-units',dict(base_revision=saved['revision'],units=plan))
+        with self.assertRaises(HTTPError):
+            self.call('publish',dict(id='part-a',stage=4,body=REPORT,base_revision=a['revision'],unit_revision=old_definition))
+        # 扫描到外部改动只能识别新内容，不能认定它符合新计划。
+        path=Path(self.context()['root'])/'writing/units/part-a.md'
+        path.write_text('外部写入：'+REPORT.split('## 依据\n\n')[-1],encoding='utf-8')
+        ctx=self.context();unit=next(u for u in ctx['writingUnits'] if u['id']=='part-a')
+        self.assertEqual(unit['status'],'needs_revision')
+        self.call('unit-progress',dict(id=unit['id'],status='written',revision=unit['contentRevision'],unit_revision=unit['definitionRevision'],evidence_revisions=unit['evidenceRevisions']))
+        unit=next(u for u in self.context()['writingUnits'] if u['id']=='part-a')
+        self.assertEqual(unit['status'],'written')
+        self.publish('evidence',2,REPORT+'证据变化',evidence['revision'])
+        self.assertEqual(next(u for u in self.context()['writingUnits'] if u['id']=='part-a')['status'],'needs_revision')
+        with self.assertRaises(HTTPError):
+            self.call('publish',dict(id=unit['id'],stage=4,body=REPORT,base_revision=unit['contentRevision'],unit_revision=unit['definitionRevision'],evidence_revisions=unit['evidenceRevisions']))
+        # 重启读取同一计划和返修状态，而非从头初始化。
+        restored=Store(self.root,self.server.store.data,seed=False)
+        self.assertEqual(restored.context('test')['unitPlanRevision'],self.context()['unitPlanRevision'])
 
     def test_blocking_cli_answer_and_restart(self):
         args = self.root/'question.json'
@@ -218,7 +339,7 @@ class WorkbenchTest(unittest.TestCase):
         with self.assertRaises(HTTPError):
             self.call('finish', {'stage': 0}, human=True)
         with self.assertRaises(HTTPError):
-            self.call('allocate', dict(target=1000, allocations=[dict(title='内容', words=900)]))
+            self.call('allocate', dict(target=1000, allocations=[dict(title='内容', words=1100)]))
 
     def test_sse_version_event(self):
         stream = urlopen(self.url+'/api/events', timeout=5)

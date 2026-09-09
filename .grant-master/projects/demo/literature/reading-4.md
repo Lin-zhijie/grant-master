@@ -1,3 +1,5 @@
+> 教学示例：此报告用于展示阅读记录结构。本项目未附此论文原文，不能将该记录作为已核实全文的证明。
+
 # Palladium: A DPU-enabled Multi-Tenant Serverless Cloud over Zero-copy Multi-node RDMA Fabrics
 
 ## 1. 论文基本信息

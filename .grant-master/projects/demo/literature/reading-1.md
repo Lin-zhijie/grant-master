@@ -1,3 +1,5 @@
+> 教学示例：此报告用于展示阅读记录结构。本项目附有 Harmonic 原文 PDF，可逐项核对。
+
 # Harmonic: Hardware-assisted RDMA Performance Isolation for Public Clouds
 
 ## 1. 论文基本信息

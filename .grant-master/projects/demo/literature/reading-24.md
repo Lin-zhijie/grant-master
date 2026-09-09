@@ -1,3 +1,5 @@
+> 教学示例：此报告用于展示阅读记录结构。本项目未附此论文原文，不能将该记录作为已核实全文的证明。
+
 # 论文精读报告：Impact of RoCE Congestion Control Policies on Distributed Training of DNNs
 
 ## §1 论文识别信息

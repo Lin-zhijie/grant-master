@@ -1,3 +1,5 @@
+> 教学示例：此报告用于展示阅读记录结构。本项目未附此论文原文，不能将该记录作为已核实全文的证明。
+
 # Reimagining RDMA Through the Lens of ML (Celeris)
 
 **作者**: Ertza Warraich, Ali Imran, Annus Zulfiqar, Shay Vargaftik, Sonia Fahmy, Muhammad Shahbaz

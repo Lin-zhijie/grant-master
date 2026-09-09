@@ -14,6 +14,10 @@ import tempfile
 import threading
 import time
 import uuid
+import providers
+import change_log
+import outline_rules
+import units as writing_units
 from pathlib import Path
 
 STAGES = ['preparation', 'literature', 'scheme', 'outline', 'writing']
@@ -106,15 +110,80 @@ class Store:
         self.lock = threading.RLock()
         self.changed = threading.Condition(self.lock)
         self.signatures = {}
+        self.read_receipts = {}
+        self.user_operation = None
         self.state = json.loads(self.path.read_text('utf-8')) if self.path.exists() else {'version': 2, 'revision': 0, 'projects': [], 'questions': []}
-        if self.state['version'] != 2:
+        if self.state['version'] == 3:
+            # 注册表只负责定位；项目进度、文档索引和回答从项目自身恢复。
+            registry = self.state
+            projects, questions = [], list(registry.get('questions', []))
+            for item in registry['projects']:
+                saved = json.loads((Path(item['root']) / '.grant-master-project.json').read_text('utf-8'))
+                project = saved['project']
+                project['root'] = item['root']
+                projects.append(project)
+                questions.extend(saved['questions'])
+            self.state = dict(version=2, revision=registry['revision'], projects=projects, questions=questions)
+        elif self.state['version'] != 2:
             raise ValueError('不支持此状态版本，请先迁移。')
+        # 接入普通旧项目时也准备默认方法，不依赖用户重新创建项目。
+        with self.lock:
+            restored = False
+            for project in self.state['projects']:
+                if project.get('pendingUserChange'):
+                    change_log.complete(project)
+                    restored = True
+            for project in self.state['projects']:
+                if not project.get('deleted'):
+                    selected = project.get('researchModule')
+                    shared = providers.current()
+                    if selected != shared:
+                        # 保留来源迁移记录和全部研究资产；阅读凭据必须对应固定方法。
+                        if selected:
+                            project.setdefault('researchMethodHistory', []).append(copy.deepcopy(selected))
+                        project.pop('methodReadRevision', None)
+                        project['researchModule'] = shared
+                        restored = True
+            if restored:
+                self.save()
         if seed and not self.path.exists():
             self.import_demo()
+        elif seed:
+            demo = next((p for p in self.state['projects'] if p.get('demo') and not p.get('deleted')), None)
+            if demo and demo.get('bundleVersion') != 2:
+                self.import_demo(demo)
+        # 启动即重建快速索引，已有项目无需等下一次保存才能供 hook 查询。
+        atomic(self.data / 'change-feed.json', json.dumps(change_log.feed(self.state), ensure_ascii=False).encode())
 
     def save(self):
+        self.persisted_in_save = set()
+        # 保存操作与待写日志同一次持久化；重启可恢复尚未落盘的事件。
+        if self.user_operation:
+            pid, kind, request, before = self.user_operation
+            p = next((p for p in self.state['projects'] if p['id'] == pid), None)
+            if p is not None:
+                p['pendingUserChange'] = change_log.prepare(p, kind, request, before)
+                self.user_operation = None
         self.state['revision'] += 1
-        atomic(self.path, json.dumps(self.state, ensure_ascii=False, indent=2).encode())
+        # 每个项目携带全部研究状态；中央书架只保存路径和工作区级选择事件。
+        for project in self.state['projects']:
+            payload = dict(project=project, questions=[q for q in self.state['questions'] if q['project'] == project['id']])
+            atomic(Path(project['root']) / '.grant-master-project.json', json.dumps(payload, ensure_ascii=False, indent=2).encode())
+            self.persisted_in_save.add(project['id'])
+        registry = dict(version=3, revision=self.state['revision'],
+                        projects=[dict(id=p['id'], root=p['root']) for p in self.state['projects']],
+                        questions=[q for q in self.state['questions'] if q['project'] is None])
+        atomic(self.path, json.dumps(registry, ensure_ascii=False, indent=2).encode())
+        self.persisted_in_save.add(None)
+        pending = [p for p in self.state['projects'] if p.get('pendingUserChange')]
+        for p in pending:
+            change_log.complete(p)
+            payload = dict(project=p, questions=[q for q in self.state['questions'] if q['project'] == p['id']])
+            atomic(Path(p['root']) / '.grant-master-project.json', json.dumps(payload, ensure_ascii=False).encode())
+        feed = json.dumps(change_log.feed(self.state), ensure_ascii=False).encode()
+        feed_path = self.data / 'change-feed.json'
+        if not feed_path.exists() or feed_path.read_bytes() != feed:
+            atomic(feed_path, feed)
         self.changed.notify_all()
 
     def project(self, pid, write=False):
@@ -139,7 +208,8 @@ class Store:
                         if not parts or parts[0] != '.grant-master':
                             raise ValueError('项目目录不能与已注册项目或保留备份重叠。')
 
-    def create(self, name, pid=None, root=None, kind='自选项目', parent=None):
+    def create(self, name, pid=None, root=None, kind='自选项目', parent=None, target_words=10000, allocations=None):
+        allocations = outline_rules.configure(target_words, allocations)
         name = str(name).strip()
         if not 2 <= len(name) <= 100:
             raise ValueError('项目名称应为 2–100 字。')
@@ -148,11 +218,13 @@ class Store:
             raise ValueError('项目标识已存在。')
         if root and parent:
             raise ValueError('注册已有目录和选择新建位置不能同时使用。')
-        target = local_path(root) if root else self.data / 'projects' / pid
+        target = local_path(root) if root else Path.home() / '.grant-master' / pid
         if root and not target.is_dir():
             raise ValueError('注册目录必须是已存在的本地目录。')
         if parent:
             folder = local_path(parent)
+            if folder == Path.home() / '.grant-master':
+                folder.mkdir(parents=True, exist_ok=True)
             if not folder.is_dir():
                 raise ValueError('保存位置必须是已存在的父目录。')
             target = folder / pid
@@ -164,9 +236,11 @@ class Store:
             bounded(target, stage).mkdir(exist_ok=True)
         p = dict(id=pid, name=name, type=kind, root=str(target), demo=False, archived=False,
                  created=time.strftime('%Y-%m-%d'), currentStage=0, completed=[False]*5,
-                 references=[], docs=[], papers=[], wordTarget=10000,
-                 allocations=[dict(title='立项依据', words=3000), dict(title='研究内容', words=4500), dict(title='研究基础', words=1500), dict(title='其他说明', words=1000)],
+                 references=[], docs=[], papers=[], wordTarget=target_words,
+                 allocations=allocations,
                  writingUnits=[], reviewChecked=[], activity=[], status='idle', step='', checks={}, reviewRevision=None)
+        p['outlineEnforced'] = True
+        p['researchModule'] = providers.current()
         self.state['projects'].append(p)
         return p
 
@@ -213,31 +287,69 @@ class Store:
             raise
         return dict(root=str(target), retainedRoot=None if worktree else str(source))
 
-    def import_demo(self):
+    def import_demo(self, existing=None):
         """从随插件发布的真实示例文件初始化；运行状态与发布索引分开保存。"""
         with self.lock:
             bundle = Path(__file__).resolve().parents[1] / '.grant-master'
             source = json.loads((bundle / 'demo.json').read_text('utf-8'))
             origin = bundle / 'projects/demo'
-            target = self.data / 'projects/demo'
+            target = Path(existing['root']) if existing else self.data / 'projects/demo'
+            if existing:
+                # 字数、论文元数据和模块选择也是用户资产，不能只保护正文。
+                for key in ['wordTarget', 'allocations']:
+                    if existing.get(key) not in [source.get(key), source.get('previousSettings', {}).get(key)]:
+                        return
+                def paper_settings(papers):
+                    return [{k: str(v) for k, v in row.items() if k != 'pdfUrl'} for row in papers]
+                allowed_papers = [paper_settings(source['papers']), paper_settings(source.get('previousSettings', {}).get('papers', []))]
+                if paper_settings(existing.get('papers', [])) not in allowed_papers or existing.get('researchModule', {}).get('id') != 'academic-search':
+                    return
+                if existing.get('references') or any(q['project'] == existing['id'] and (q['status'] == 'pending' or self.unconsumed(q)) for q in self.state['questions']):
+                    return
+                for relative in [d['path'] for d in existing['docs']] + ['preparation/topic.md']:
+                    path = bounded(target, relative)
+                    hashes = {source.get('hashes', {}).get(relative), source.get('previousHashes', {}).get(relative)}
+                    if not path.is_file() or digest(path.read_bytes()) not in hashes:
+                        return
             # 先校验并读取完整资产，再建项目；索引仅提供位置，正文只来自文件。
             documents = [(d, bounded(origin, d['path']).read_bytes()) for d in source['docs']]
             topic = bounded(origin, 'preparation/topic.md').read_bytes()
             in_place = target.resolve() == origin.resolve()
-            p = self.create(source['name'], 'demo', kind=source['type'], root=target if in_place else None)
-            p['demo'] = True
+            target.mkdir(parents=True, exist_ok=True)
+            p = existing or self.create(source['name'], 'demo', kind=source['type'], root=target)
+            p.update(demo=True, docs=[], completed=[False]*5, checks={}, currentStage=0, outlineEnforced=False)
+            p['researchModule'] = providers.current()
             for doc, content in documents:
                 if not in_place:
                     atomic(bounded(target, doc['path']), content)
                 p['docs'].append(dict(doc, source=doc['path'], revision=digest(content), missing=False))
             p['papers'] = copy.deepcopy(source['papers'])
+            for paper in p['papers']:
+                if paper.get('pdfId'):
+                    paper['pdfUrl'] = f'/api/asset?project={p["id"]}&id={paper["pdfId"]}'
             p['wordTarget'] = source['wordTarget']
             p['allocations'] = copy.deepcopy(source['allocations'])
             if not in_place:
                 atomic(bounded(target, 'preparation/topic.md'), topic)
             p['topicRevision'] = digest(topic)
-            p['currentStage'] = 4
-            p['status'] = '示例资料'
+            # 只有发布成果的版本校验一致，才恢复其已审阅、已导出的证明。
+            if source.get('unitPlan'):
+                p['writingUnits'] = writing_units.plan(self, p, source['unitPlan'])
+                p['unitPlanRevision'] = writing_units.revision([u['definitionRevision'] for u in p['writingUnits']])
+                for u in p['writingUnits']:
+                    if u['targetWords']:
+                        writing_units.accept(self, p, u, self.doc(p, u['id'])['revision'], u['definitionRevision'], writing_units.evidence_versions(self, p, u))
+                p['assemblyPlanRevision'] = p['unitPlanRevision']
+                p['assemblyUnits'] = writing_units.versions(self, p)
+                p['assemblyBaseline'] = self.doc(p, 'manuscript')['revision']
+            exact = source.get('hashes') and all(digest(bounded(target, name).read_bytes()) == checksum for name, checksum in source['hashes'].items())
+            if exact:
+                p['reviewRevision'] = self.doc(p, 'manuscript')['revision']
+                p['exportRevision'] = p['reviewRevision']
+                p['exportArtifactRevision'] = self.doc(p, 'output')['revision']
+                for stage in range(5):
+                    self.finish(p, stage)
+            p['bundleVersion'] = source.get('bundleVersion', 2)
             self.save()
 
     def doc(self, p, did):
@@ -247,6 +359,8 @@ class Store:
         return bounded(p['root'], d['path'])
 
     def invalidate(self, p, stage, review=True):
+        if p.get('status') == 'complete':
+            p['status'] = 'idle'
         p['completed'][stage:] = [False] * (5-stage)
         p['currentStage'] = next((i for i, done in enumerate(p['completed']) if not done), 4)
         p['checks'] = {k: v for k, v in p['checks'].items() if int(k) < stage}
@@ -270,7 +384,14 @@ class Store:
         stage = a.get('stage')
         if type(stage) is not int or stage not in range(5):
             raise ValueError('stage 必须是 0–4。')
+        unit = next((u for u in p.get('writingUnits', []) if u['id'] == did and 'definitionRevision' in u), None)
+        if unit and (stage != 4 or unit['targetWords'] == 0 or a.get('unit_revision') != unit['definitionRevision']):
+            raise Conflict('发布单元必须使用当前 unit_revision；零字标题由组装生成。')
         d = self.doc(p, did)
+        if unit and (a.get('evidence_revisions') or {}) != writing_units.evidence_versions(self, p, unit):
+            raise Conflict('单元证据已变化，请读取最新证据版本。')
+        if unit and not d:
+            a = dict(a, path='writing/units/'+did+'.md')
         if d and stage != d['stage']:
             raise ValueError('已有资产不能在发布时改变阶段。')
         if d and a.get('base_revision') != d.get('revision'):
@@ -291,8 +412,16 @@ class Store:
                 raise ValueError('文本发布必须使用文本类型文件。')
             content = a['body'].encode('utf-8')
         else:
-            source = bounded(self.workspace, a['source'])
+            # 显式导入的本机文件复制进项目；正式文件仍由 bounded 隔离。
+            source = local_path(a['source']) if Path(a['source']).is_absolute() or re.match(r'^[A-Za-z]:[\\/]', a['source']) else bounded(self.workspace, a['source'])
+            if not source.is_file() or source.suffix.lower() not in ALLOWED or source.stat().st_size > 50 * 1024 * 1024:
+                raise ValueError('来源文件类型或大小不支持。')
             content = source.read_bytes()
+        # 校验必须先于写盘，失败不能留下被拒绝的正文。
+        if unit:
+            writing_units.check_body(unit, content.decode('utf-8'))
+        if unit and not writing_units.word_count(content.decode('utf-8')):
+            raise ValueError('正文单元必须包含实际内容，不能只有标题。')
         if len(content) > 50 * 1024 * 1024:
             raise ValueError('单个资料不能超过 50 MB。')
         if d:
@@ -307,6 +436,8 @@ class Store:
             d = dict(id=did, path=relative, stage=stage, title=str(a.get('title', did)), source=relative)
             p['docs'].append(d)
         d.update(revision=digest(content), updated=time.strftime('%Y-%m-%d %H:%M:%S'), missing=False)
+        if unit:
+            writing_units.accept(self, p, unit, d['revision'], a['unit_revision'], a.get('evidence_revisions'))
         self.invalidate(p, d['stage'], review=d['id'] not in {'output', 'assembly'})
         return copy.deepcopy(d)
 
@@ -320,6 +451,8 @@ class Store:
                 for stage, directory in enumerate(STAGES):
                     folder = bounded(p['root'], directory)
                     for path in folder.rglob('*'):
+                        if path.is_relative_to(Path(p['root']) / 'literature/methods'):
+                            continue
                         if not path.is_file() or path.suffix.lower() not in ALLOWED:
                             continue
                         try:
@@ -357,13 +490,72 @@ class Store:
             if modified:
                 self.save()
 
+    @staticmethod
+    def guidance_path(stage):
+        """通用研究经验属于安装资产，网页与 AI 共用此路径。"""
+        if stage not in STAGES:
+            raise ValueError('未知研究阶段。')
+        return Path(__file__).resolve().parents[1] / 'references/stages' / (stage + '.md')
+
+    def reading_ready(self, p, paper):
+        """阅读完成以项目内有效报告为准，登记论文不等于已经阅读。"""
+        report = self.doc(p, paper['reportId'])
+        if not report or not report.get('revision') or report.get('missing') or report['stage'] != 1:
+            return False
+        path = self.path_for(p, report)
+        if path.suffix.lower() != '.md' or not path.is_file():
+            return False
+        text = path.read_text('utf-8').strip()
+        return len(text) >= 80 and bool(re.search(r'^#{1,3} .+', text, re.M))
+
+    def next_action(self, p):
+        """依据有效成果确定唯一可推进位置；浏览其它页面不会改变研究进度。"""
+        if all(p['completed']):
+            return None
+        stage = p['currentStage']
+        tabs = ['preparation', 'research-plan', 'scheme', 'outline', 'manuscript']
+        tab = tabs[stage]
+        if stage == 0 and not p.get('topicRevision'):
+            tab = 'brief'
+        elif stage == 1 and self.doc(p, 'research-plan'):
+            tab = 'papers' if not p['papers'] or any(not self.reading_ready(p, paper) for paper in p['papers']) else 'perspective'
+        elif stage == 3 and not p.get('unitPlanRevision'):
+            tab = 'units'
+        elif stage == 4 and p.get('unitPlanRevision') and not writing_units.current(self, p):
+            tab = 'units'
+        elif stage == 4 and self.doc(p, 'manuscript'):
+            tab = 'review' if p.get('reviewRevision') != self.doc(p, 'manuscript').get('revision') else 'assembly'
+        tasks = {
+            'units': '请读取完整大纲和单元计划；大纲阶段通过 plan-units 规划单元字数、论证任务、证据、段落安排与边界。正文阶段只继续未完成或待修订单元，发布时携带 unit_revision，按计划组装完整正文；人工合并后确认所涵盖的单元版本。',
+            'brief': '请根据我的课题意图澄清目标和边界，协助完成课题说明与参考资料准备。',
+            'preparation': '请读取课题说明和全部参考资料，完成或修订首轮分析，明确研究问题、可用条件和待确认事项。',
+            'research-plan': '请根据首轮分析制定文献调研问题与检索计划，使用 Grant Master 固定学术检索方法。',
+            'papers': '请执行本项目的文献调研计划，核验来源，将取得的论文原件保存到本项目，并形成逐篇阅读报告。',
+            'perspective': '请综合已有文献和阅读报告，更新领域视角、证据缺口与可行研究方向，核对文献调研阶段是否完成。',
+            'scheme': '请依据调研证据制定或修订完整研究方案，明确核心问题、技术路线、验证方法和风险。',
+            'outline': '请结合完整方案、字数分配和模板，规划或修订完整大纲，明确各节论证任务和篇幅。',
+            'manuscript': '请按已确认的大纲撰写或修订申请书，在本项目中发布组合后的完整 Markdown 正文。',
+            'review': '请审阅当前完整正文，核查证据、逻辑和跨节一致性，修订并记录尚未解决的问题。',
+            'assembly': '请核验完整正文的组装与审阅结果，生成本项目的最终交付文档并验证输出。',
+        }
+        prompt = (f'请使用 Grant Master 处理项目「{p["name"]}」（项目 ID：{p["id"]}，当前目录：{p["root"]}）。'
+                  '先读取后端当前项目上下文并处理未接收的回答，项目路径变化时以最新位置为准。'
+                  + tasks[tab] + '本次范围仅为上述工作；有前置缺口先解决，需要我决定时通过网页投递待办并等待。所有使用的资料及产物保存到项目目录。')
+        return dict(stage=stage, tab=tab, prompt=prompt)
+
     def snapshot(self):
         with self.lock:
             self.scan()
             result = copy.deepcopy(self.state)
+            result['defaultProjectParent'] = str(Path.home() / '.grant-master')
             result['questions'] = [self.event_view(q) for q in self.state['questions']]
             result['projects'] = [p for p in result['projects'] if not p.get('deleted')]
             for p in result['projects']:
+                if p.get('unitPlanRevision'):
+                    p['writingUnits'] = writing_units.views(self, p)
+                p['assemblyCurrent'] = writing_units.current(self, p)
+                p['outlineStatus'] = outline_rules.status(self, p)
+                p['nextAction'] = self.next_action(p)
                 topic = Path(p['root']) / 'preparation/topic.md'
                 p['topic'] = topic.read_text('utf-8') if topic.exists() else ''
                 p['questions'] = [q for q in result['questions'] if q['project'] == p['id']]
@@ -383,8 +575,18 @@ class Store:
             p = copy.deepcopy(self.project(pid))
             p['questions'] = [self.event_view(q) for q in self.state['questions'] if q['project'] == pid and q['status'] == 'pending']
             p['responses'] = [self.event_view(q) for q in self.state['questions'] if q['project'] == pid and self.unconsumed(q)]
+            module = p.get('researchModule')
+            if module:
+                p['researchInstructions'] = module['entryPath']
             p['topicPath'] = str(Path(p['root']) / 'preparation/topic.md')
+            if p.get('unitPlanRevision'):
+                p['writingUnits'] = writing_units.views(self, p)
+            p['assemblyCurrent'] = writing_units.current(self, p)
+            p['outlineStatus'] = outline_rules.status(self, p)
+            p['nextUnit'] = next((u for u in p['writingUnits'] if u.get('status') != 'written'), None) if p.get('unitPlanRevision') else None
             p['nextRequired'] = REQUIRED[p['currentStage']]
+            p['nextAction'] = self.next_action(p)
+            p['stageGuidance'] = {stage: str(self.guidance_path(stage)) for stage in STAGES}
             return p
 
     @staticmethod
@@ -569,10 +771,16 @@ class Store:
             if any(not (self.doc(p, x['reportId']) or {}).get('revision') for x in p['papers']):
                 raise ValueError('每篇入选论文都需要阅读报告（缺全文时须说明证据范围）。')
             for paper in p['papers']:
-                report = self.path_for(p, self.doc(p, paper['reportId']))
-                text = report.read_text('utf-8').strip()
-                if self.doc(p, paper['reportId'])['stage'] != 1 or report.suffix.lower() != '.md' or len(text) < 80 or not re.search(r'^#{1,3} .+', text, re.M):
+                if not self.reading_ready(p, paper):
                     raise ValueError('论文阅读报告没有有效正文：'+paper['title'])
+        if stage == 3:
+            if p.get('outlineEnforced') and not outline_rules.status(self, p)['consistent']:
+                raise ValueError('大纲与权威目录/字数不一致，请回到 Codex 重新规划大纲。')
+            if not p.get('unitPlanRevision'):
+                raise ValueError('请先规划写作单元，再确认大纲。')
+            writing_units.plan(self, p, p['writingUnits'])
+        if stage == 4 and not writing_units.current(self, p):
+            raise ValueError('单元计划或稿件已变化，请重新组装或确认合并后再交付。')
         if stage == 3 and sum(x['words'] for x in p['allocations']) != p['wordTarget']:
             raise ValueError('大纲字数分配之和不等于目标。')
         if stage == 4 and (p['reviewRevision'] != self.doc(p, 'manuscript')['revision'] or p.get('exportRevision') != self.doc(p, 'manuscript')['revision'] or p.get('exportArtifactRevision') != self.doc(p, 'output')['revision']):
@@ -585,16 +793,24 @@ class Store:
 
     def assemble(self, p, a):
         """只组装用户指定顺序；发生全文编辑时保留候选，禁止覆盖人工稿。"""
-        units = a.get('units', [])
-        if not units or len(set(units)) != len(units):
-            raise ValueError('请提供不重复的写作单元顺序。')
+        plan = writing_units.ready(self, p) if p.get('unitPlanRevision') else None
+        expected = [u['id'] for u in plan] if plan else None
+        units = a.get('units', expected or [])
+        if not units or len(set(units)) != len(units) or expected is not None and units != expected:
+            raise ValueError('必须按计划顺序组装全部单元，不得缺项或重排。')
         parts = []
         for did in units:
+            unit = next((u for u in (plan or []) if u['id'] == did), None)
+            if unit and unit['targetWords'] == 0:
+                parts.append('#' * unit['headingLevel'] + ' ' + unit['title'])
+                continue
             d = self.doc(p, did)
             if not d or d['stage'] != 4 or not d.get('revision'):
                 raise ValueError('写作单元不存在或不属于正文阶段。')
             parts.append(self.path_for(p, d).read_text('utf-8'))
         text = '\n\n'.join(x.strip() for x in parts)+'\n'
+        if plan:
+            writing_units.check_manuscript(p, text)
         current = self.doc(p, 'manuscript')
         if current and current['revision'] != p.get('assemblyBaseline'):
             candidate = Path(p['root']) / 'candidates/manuscript.md'
@@ -602,17 +818,95 @@ class Store:
             raise Conflict('全文已有修改，组装候选保存在 '+str(candidate)+'；请基于当前正文合并后 publish。')
         result = self.publish(p, dict(id='manuscript', title='完整正文', stage=4, body=text, base_revision=current['revision'] if current else None))
         p['assemblyBaseline'] = result['revision']
-        p['writingUnits'] = [dict(id=did, title=self.doc(p, did)['title'], hasFile=True) for did in units]
+        if plan:
+            p['assemblyPlanRevision'] = p['unitPlanRevision']
+            p['assemblyUnits'] = writing_units.versions(self, p)
+        else:
+            p['writingUnits'] = [dict(id=did, title=self.doc(p, did)['title'], hasFile=True) for did in units]
         return result
 
+    def read_updates(self, pid, kind, after=None, agent=False):
+        """读接口不消费记录；AI 回执只认可本次实际返回的项目和版本。"""
+        with self.lock:
+            if any(p.get('pendingUserChange') for p in self.state['projects']):
+                self.save()
+            p = self.project(pid)
+            if kind == 'changes':
+                start = p.get('changesReadRevision', 0)
+                if agent and after is not None and after != start:
+                    raise Conflict('AI 必须从已读游标继续读取，不能跳过未读记录。')
+                result = change_log.read(p, start if after is None else after)
+                version = result['cursor']
+            else:
+                selected = providers.current()
+                body = providers.instructions()
+                version = digest((selected['id'] + selected['revision'] + body).encode())
+                result = dict(method=selected, body=body, revision=version)
+            if agent:
+                receipt = uuid.uuid4().hex
+                # 每项目每种读取只保留最后一张凭据，失效后重读即可。
+                self.read_receipts[(pid, kind)] = (receipt, version)
+                result['receipt'] = receipt
+            return result
+
     def action(self, pid, kind, a, human=False):
+        """集中保存用户事件，并在 AI 写成果之前检查未读修改和方法依据。"""
+        with self.lock:
+            # 完成上次待写日志后才接新操作；外部扫描不属于此次用户保存。
+            if any(p.get('pendingUserChange') for p in self.state['projects']):
+                self.save()
+            self.scan()
+            if kind in {'read-changes', 'read-method'}:
+                if human:
+                    raise PermissionError('阅读回执只能由 AI 提交。')
+                channel = kind.removeprefix('read-')
+                receipt = self.read_receipts.get((pid, channel))
+                if not receipt or receipt[0] != a.get('receipt'):
+                    raise Conflict('阅读凭据失效，请重新读取。')
+                p = self.project(pid)
+                if channel == 'changes':
+                    if receipt[1] > p.get('userRevision', 0):
+                        raise Conflict('读取范围超过当前记录。')
+                    p['changesReadRevision'] = max(p.get('changesReadRevision', 0), receipt[1])
+                else:
+                    current = self.read_updates(pid, 'method')['revision']
+                    if current != receipt[1]:
+                        raise Conflict('方法内容已变化，请重新读取。')
+                    p['methodReadRevision'] = current
+                del self.read_receipts[(pid, channel)]
+                self.save()
+                return dict(read=receipt[1])
+            writes = {'publish','paper','plan-units','unit-progress','revise-units','assemble','confirm-assembly','finish','review','export','brief','allocate'}
+            if not human and pid and kind in writes:
+                p = self.project(pid)
+                if p.get('userRevision', 0) > p.get('changesReadRevision', 0):
+                    raise Conflict('有尚未读取的用户修改，请先运行 gm changes --project ' + pid)
+                literature = kind == 'paper' or kind == 'publish' and (a.get('stage') == 1 or (self.doc(p,a.get('id')) or {}).get('stage') == 1) or kind == 'finish' and a.get('stage') == 1
+                if literature and p.get('methodReadRevision') != self.read_updates(pid, 'method')['revision']:
+                    raise Conflict('请先运行 gm method 读取当前调研方法并遵循其说明。')
+            if human and kind in change_log.TITLES:
+                if kind == 'create':
+                    a = dict(a, id=a.get('id') or uuid.uuid4().hex)
+                    pid = a['id']
+                    before = None
+                else:
+                    before = change_log.snapshot(self.project(pid))
+                self.user_operation = (pid, kind, copy.deepcopy(a), before)
+            try:
+                result = self._action(pid, kind, a, human)
+                if self.user_operation:
+                    self.save()
+                return result
+            finally:
+                self.user_operation = None
+
+    def _action(self, pid, kind, a, human=False):
         """公共变更入口。服务端决定可写字段，浏览器不能提交整份状态。"""
         with self.lock:
-            self.scan()
             before = copy.deepcopy(self.state)
             if kind == 'create':
-                result = self.create(a['name'], a.get('id'), a.get('root'), a.get('type', '自选项目'), a.get('parent'))
-            elif kind in {'answer', 'ack'}:
+                result = self.create(a['name'], a.get('id'), a.get('root'), a.get('type', '自选项目'), a.get('parent'), a.get('target', 10000), a.get('allocations'))
+            elif kind in {'answer', 'ack', 'receive'}:
                 q = self.question(a['id'])
                 if q['project'] != pid:
                     raise ValueError('事件不属于当前项目。')
@@ -623,7 +917,13 @@ class Store:
                 else:
                     if human:
                         raise PermissionError('处理确认只能由 AI 执行。')
-                    result = self.ack(a['id'], a)
+                    if kind == 'receive':
+                        if q['status'] not in {'answered', 'rejected'} or a.get('answer_revision') != q.get('answerRevision'):
+                            raise Conflict('接收回执版本不匹配。')
+                        q.setdefault('receivedAt', time.time())
+                        result = self.event_view(q)
+                    else:
+                        result = self.ack(a['id'], a)
             elif kind == 'ask' and not pid:
                 if human:
                     raise PermissionError('事件只能由 AI 投递。')
@@ -633,6 +933,49 @@ class Store:
                 if not human and p['status'] in {'cancelled', 'paused'} and kind not in {'progress', 'cancel', 'pause', 'archive', 'delete', 'relocate'}:
                     raise Conflict('当前运行已取消，用户明确恢复后调用 progress 再继续。')
                 result = None
+                if kind == 'plan-units':
+                    if a.get('base_revision') != p.get('unitPlanRevision'):
+                        raise Conflict('单元计划已变化，请重新读取后修改。')
+                    rows = writing_units.plan(self, p, a.get('units'), enforce_budget=not human)
+                    budget_changed = p.get('unitBudgetRevision') != outline_rules.revision(p)
+                    p['unitBudgetRevision'] = None if human else outline_rules.revision(p)
+                    plan_revision = writing_units.revision([u['definitionRevision'] for u in rows])
+                    if budget_changed or plan_revision != p.get('unitPlanRevision'):
+                        p.update(writingUnits=rows, unitPlanRevision=plan_revision)
+                        self.invalidate(p, 3)
+                        self.save()
+                    return dict(revision=p['unitPlanRevision'], units=writing_units.views(self, p))
+                if kind in {'unit-progress', 'revise-units'}:
+                    ids = a.get('units', []) if kind == 'revise-units' else [a.get('id')]
+                    selected = [u for u in p.get('writingUnits', []) if u['id'] in ids and 'definitionRevision' in u]
+                    if not ids or len(selected) != len(ids) or any(u['targetWords'] == 0 for u in selected):
+                        raise ValueError('请选择有效正文单元，标题单元无需写作。')
+                    if kind == 'revise-units' and not str(a.get('reason', '')).strip():
+                        raise ValueError('请说明单元返修原因。')
+                    for u in selected:
+                        if kind == 'revise-units':
+                            u.update(revisionRequested=True, note=str(a['reason']), workState='')
+                        elif a.get('status') == 'written':
+                            writing_units.accept(self, p, u, a.get('revision'), a.get('unit_revision'), a.get('evidence_revisions'))
+                        elif a.get('status') in {'writing', 'blocked'}:
+                            if a.get('unit_revision') != u['definitionRevision']:
+                                raise Conflict('单元计划已变化。')
+                            u.update(workState=a['status'], note=str(a.get('note', '')))
+                        else:
+                            raise ValueError('单元状态必须为 writing、blocked 或 written。')
+                    self.invalidate(p, 4)
+                    self.save()
+                    return writing_units.views(self, p)
+                if kind == 'confirm-assembly':
+                    writing_units.ready(self, p)
+                    manuscript = self.doc(p, 'manuscript')
+                    if not manuscript or a.get('revision') != manuscript.get('revision') or a.get('plan_revision') != p.get('unitPlanRevision') or a.get('unit_revisions') != writing_units.versions(self, p):
+                        raise Conflict('全文、计划或单元版本已变化，请核对合并内容。')
+                    writing_units.check_manuscript(p, self.path_for(p, manuscript).read_text('utf-8'))
+                    p.update(assemblyPlanRevision=p['unitPlanRevision'], assemblyUnits=a['unit_revisions'], assemblyBaseline=manuscript['revision'])
+                    self.invalidate(p, 4)
+                    self.save()
+                    return dict(revision=manuscript['revision'])
                 if kind == 'relocate':
                     return self.relocate(p, a)
                 if kind in {'archive', 'delete'}:
@@ -650,6 +993,10 @@ class Store:
                     result = dict(revision=p['topicRevision'])
                 elif kind == 'publish':
                     result = self.publish(p, a)
+                    if not human and self.doc(p, a['id'])['stage'] == 1:
+                        self.doc(p, a['id'])['methodBasis'] = p.get('methodReadRevision')
+                    if a['id'] == 'outline':
+                        p['outlineBasis'] = a.get('outline_revision')
                 elif kind == 'ask':
                     if human:
                         raise PermissionError('问题由 GPT 投递。')
@@ -667,12 +1014,16 @@ class Store:
                 elif kind == 'finish':
                     result = self.finish(p, a['stage'])
                 elif kind == 'review':
+                    if not writing_units.current(self, p):
+                        raise Conflict('单元稿件已变化，请先组装或确认人工合并。')
                     if not self.doc(p, 'review') or a.get('revision') != (self.doc(p, 'manuscript') or {}).get('revision') or a.get('passed') is not True:
                         raise Conflict('审阅报告、正文版本或审阅结果不满足要求。')
                     p['reviewRevision'] = a['revision']
                 elif kind == 'assemble':
                     result = self.assemble(p, a)
                 elif kind == 'export':
+                    if not writing_units.current(self, p):
+                        raise Conflict('单元稿件已变化，当前全文尚未同步。')
                     from export import convert
                     manuscript = self.doc(p, 'manuscript')
                     if not manuscript or p.get('reviewRevision') != manuscript['revision']:
@@ -692,11 +1043,10 @@ class Store:
                     p['exportArtifactRevision'] = output['revision']
                     result = dict(path=str(output_path), revision=output['revision'], manuscript_revision=manuscript['revision'], reference=template)
                 elif kind == 'allocate':
-                    target, rows = a['target'], a['allocations']
-                    if type(target) is not int or not 500 <= target <= 100000 or not isinstance(rows, list) or not rows or any(type(r.get('words')) is not int or r['words'] < 0 or not isinstance(r.get('title'), str) for r in rows) or sum(r['words'] for r in rows) != target:
-                        raise ValueError('字数分配需要整数，总和等于 500–100000 字的目标。')
-                    p.update(wordTarget=target, allocations=rows)
-                    self.invalidate(p, 3)
+                    target = a['target']
+                    rows = outline_rules.configure(target, a['allocations'])
+                    p.update(wordTarget=target, allocations=rows, outlineEnforced=True)
+                    self.invalidate(p, 1)
                 elif kind == 'paper':
                     paper = {k: str(a.get(k, '')) for k in ['id', 'title', 'authors', 'year', 'venue', 'reportId', 'status', 'sourceUrl']}
                     identifier(paper['id'])
@@ -714,12 +1064,12 @@ class Store:
                     p['papers'] = [x for x in p['papers'] if x['id'] != paper['id']]+[paper]
                     self.invalidate(p, 1)
                 elif kind == 'reference':
-                    source = bounded(self.workspace, a['path'])
+                    source = local_path(a['path']) if Path(a['path']).is_absolute() or re.match(r'^[A-Za-z]:[\\/]', a['path']) else bounded(self.workspace, a['path'])
                     did = 'ref-'+digest(a['path'].encode())[:16]
                     if not self.doc(p, did):
                         self.publish(p, dict(id=did, stage=0, title=source.name, path='preparation/references/'+did+'/'+source.name, source=a['path'], base_revision=None))
                     if not any(r['id'] == did for r in p['references']):
-                        p['references'].append(dict(name=source.name, path=a['path'], kind=source.suffix.lstrip('.'), id=did))
+                        p['references'].append(dict(name=source.name, path=self.doc(p, did)['path'], originalPath=str(source), kind=source.suffix.lstrip('.'), id=did))
                         self.invalidate(p, 0)
                 elif kind in {'removeReference', 'removePaper'}:
                     field = 'references' if kind == 'removeReference' else 'papers'
@@ -734,6 +1084,8 @@ class Store:
             try:
                 self.save()
             except Exception:
-                self.state = before
+                # save 已开始持久化时保留内存中的待写事件，下一次操作先恢复。
+                if pid not in self.persisted_in_save and not any(p.get('pendingUserChange') for p in self.state['projects']):
+                    self.state = before
                 raise
             return copy.deepcopy(result)

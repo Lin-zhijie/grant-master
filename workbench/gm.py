@@ -28,8 +28,8 @@ def request(connection, path, value=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--connection', default=str(Path.cwd()/'.grant-master/connection.json'))
-    parser.add_argument('command', choices=['list', 'context', 'ack', 'pause', 'create', 'brief', 'publish', 'ask', 'wait', 'progress', 'finish', 'cancel', 'allocate', 'paper', 'assemble', 'review', 'export', 'reference'])
+    parser.add_argument('--connection', default=str(Path.home()/'.grant-master/workbench/connection.json'))
+    parser.add_argument('command', choices=['changes', 'method', 'list', 'context', 'ack', 'pause', 'create', 'brief', 'publish', 'ask', 'wait', 'progress', 'finish', 'cancel', 'allocate', 'plan-units', 'unit-progress', 'revise-units', 'confirm-assembly', 'paper', 'assemble', 'review', 'export', 'reference'])
     parser.add_argument('--project')
     parser.add_argument('--json', dest='json_file', help='UTF-8 JSON 参数文件')
     parser.add_argument('--id')
@@ -38,6 +38,7 @@ def main():
     parser.add_argument('--title')
     parser.add_argument('--stage', type=int)
     parser.add_argument('--file', help='正文 UTF-8 文件，读取为 body')
+    parser.add_argument('--unit-revision', help='单元 definitionRevision，发布计划稿件时必填')
     parser.add_argument('--base', help='context 中的文档 revision；新建时省略')
     parser.add_argument('--wait', action='store_true')
     parser.add_argument('--timeout', type=float, default=0, help='0 表示持续等待；正数超时返回 pending，退出码 3')
@@ -50,8 +51,16 @@ def main():
             a[key] = value
     if args.file:
         a['body'] = Path(args.file).read_text('utf-8-sig')
+    if args.unit_revision:
+        a['unit_revision'] = args.unit_revision
     if args.command in {'publish', 'brief'}:
         a.setdefault('base_revision', args.base)
+    if args.command in {'changes', 'method'}:
+        result = request(connection, '/api/'+args.command+'?'+urlencode(dict(project=args.project)))
+        # 先将完整返回写入工具输出，再确认实际读到的页；中断会留下未消费页。
+        print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
+        request(connection, '/api/action', dict(project=args.project, action='read-'+args.command, value=dict(receipt=result['receipt'])))
+        return 0
     if args.command == 'list':
         data = request(connection, '/api/state')
         result = [dict(id=p['id'], name=p['name'], root=p['root'], stage=p['currentStage'], status=p['status']) for p in data['projects']]
@@ -80,6 +89,12 @@ def main():
         if result['status'] not in {'answered', 'rejected'}:
             print(json.dumps(result, ensure_ascii=False))
             return 4
+    # CLI 实际取得回答后发送接收回执，仍保留未处理状态供中断恢复。
+    responses = result.get('responses', []) if isinstance(result, dict) else []
+    if args.command in {'wait', 'ask'} and isinstance(result, dict) and result.get('status') in {'answered', 'rejected'}:
+        responses = [result]
+    for response in responses:
+        request(connection, '/api/action', dict(project=response.get('project'), action='receive', value=dict(id=response['id'], answer_revision=response['answerRevision'])))
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
